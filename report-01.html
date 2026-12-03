@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Licensed to Launder: ពន្លឺ Ponleu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{ --bg:#faf7f1; --surface:#ffffff; --ink:#1c1a16; --muted:#6b6455; --accent:#b8860b; --accent-soft:#f3e9cf; --border:#e3dccb; --border-strong:#c9bfa5; }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--ink); font-family:"Inter","Kantumruy Pro",system-ui,sans-serif; line-height:1.7;}
+  .wrap{max-width:880px; margin:0 auto; padding:0 1.25rem;}
+  header{border-bottom:1px solid var(--border); background:var(--surface);}
+  .masthead{display:flex; justify-content:space-between; align-items:center; padding:1.1rem 0; gap:1rem; flex-wrap:wrap;}
+  .brand{display:flex; align-items:baseline; gap:.6rem; text-decoration:none; color:var(--ink);}
+  .brand .km-name{font-family:"Kantumruy Pro",sans-serif; font-size:2rem; font-weight:700; color:var(--accent);}
+  .brand .en-name{font-family:"Source Serif 4",serif; font-size:1.25rem; font-weight:700; letter-spacing:.14em;}
+  article{padding:2.6rem 0 1rem;}
+  .kicker{font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:700;}
+  h1{font-family:"Source Serif 4",serif; font-size:2.5rem; line-height:1.2; margin:.7rem 0 .8rem;}
+  .subtitle{font-family:"Source Serif 4",serif; font-size:1.3rem; color:var(--muted); line-height:1.45; margin-bottom:1.4rem;}
+  .standfirst{font-size:1.08rem; border-left:3px solid var(--accent); padding-left:1.1rem; margin:1.4rem 0 2rem;}
+  h2{font-family:"Source Serif 4",serif; font-size:1.5rem; margin:2.2rem 0 .9rem;}
+  p{margin-bottom:1.05rem;}
+  .findings{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.4rem 1.6rem; margin:1.6rem 0;}
+  .findings h2{margin-top:0;}
+  .findings ol{margin-left:1.3rem;}
+  .findings li{margin-bottom:.8rem;}
+  table{width:100%; border-collapse:collapse; margin:1.2rem 0 1.6rem; font-size:.92rem; background:var(--surface);}
+  th,td{border:1px solid var(--border); padding:.55rem .7rem; text-align:left; vertical-align:top;}
+  th{background:var(--accent-soft); font-weight:700;}
+  blockquote{font-family:"Source Serif 4",serif; font-size:1.25rem; line-height:1.5; border-left:3px solid var(--accent); padding:.4rem 0 .4rem 1.1rem; margin:1.6rem 0; color:#3d382c;}
+  blockquote .attrib{display:block; font-family:"Inter",sans-serif; font-size:.85rem; color:var(--muted); margin-top:.5rem;}
+  .timeline{list-style:none; margin:1rem 0 1.6rem;}
+  .timeline li{padding:.45rem 0 .45rem 1.1rem; border-left:2px solid var(--border-strong); position:relative;}
+  .timeline li strong{color:var(--accent); margin-right:.5rem;}
+  .note{color:var(--muted); font-size:.95rem;}
+  footer{border-top:1px solid var(--border); margin-top:2rem; padding:1.6rem 0 2.4rem; color:var(--muted); font-size:.9rem;}
+  a{color:var(--accent);}
+
+
+  .toggle{display:inline-flex; border:1px solid var(--border-strong); border-radius:999px; overflow:hidden;}
+  .toggle button{border:0; background:transparent; padding:.35rem .9rem; font:inherit; font-size:.9rem; cursor:pointer; color:var(--muted);}
+  .toggle button.active{background:var(--accent); color:#fff; font-weight:600;}
+  [hidden]{display:none !important;}
+  .hero-band{background:linear-gradient(rgba(250,247,241,.83),rgba(250,247,241,.96)),url('assets/hero-dusk.jpg') center 38%/cover; border-bottom:1px solid var(--border); padding:2.9rem 0 2.3rem;}
+  .hero-band h1{margin-top:.7rem;}
+  .band{background:linear-gradient(rgba(20,17,10,.52),rgba(20,17,10,.74)),url('assets/city-night.jpg') center/cover; border-radius:10px; padding:2.7rem 1.8rem; margin:2.4rem 0; text-align:center;}
+  .band .band-km{font-family:"Kantumruy Pro",sans-serif; font-size:1.7rem; font-weight:700; color:#f3e9cf;}
+  .band p{color:#f7f2e4; font-family:"Source Serif 4",serif; font-size:1.22rem; line-height:1.55; margin:.5rem auto 0; max-width:52ch;}
+
+  .pon-share{border-top:1px solid var(--border); margin-top:2.2rem; padding:1.5rem 0 .6rem;}
+  .pon-share h3{font-size:1.08rem; margin-bottom:.55rem;}
+  .pon-share .row{display:flex; flex-wrap:wrap; gap:.5rem;}
+  .pon-share a,.pon-share button{display:inline-block; border:1px solid var(--border-strong); background:var(--surface); color:var(--ink); border-radius:999px; padding:.42rem .95rem; font-size:.9rem; font-weight:600; text-decoration:none; cursor:pointer; font-family:inherit;}
+  .pon-share a:hover,.pon-share button:hover{border-color:var(--accent);}
+  .pon-sub{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.2rem 1.3rem; margin-top:1.4rem;}
+  .pon-sub h3{font-size:1.08rem; margin-bottom:.4rem;}
+  .pon-sub p{color:var(--muted); font-size:.95rem;}
+  .pon-sub form{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.75rem;}
+  .pon-sub input[type=email]{flex:1 1 240px; padding:.55rem .8rem; border:1px solid var(--border-strong); border-radius:8px; font:inherit; font-size:.95rem; background:var(--bg); color:var(--ink);}
+  .pon-sub button{background:var(--accent); color:#fff; border:0; border-radius:8px; padding:.55rem 1.25rem; font-weight:600; cursor:pointer; font:inherit;}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ponleu">
+<meta property="og:title" content="Licensed to Launder: ពន្លឺ Ponleu">
+<meta property="og:description" content="Ten institutions licensed by the National Bank of Cambodia were designated by the United States and the United Kingdom over scam and money-laundering links. In every case, the licence was withdrawn only after a foreign government acted.">
+<meta property="og:url" content="https://ponleu-kh.github.io/report-01.html">
+<meta property="og:image" content="https://ponleu-kh.github.io/assets/hero-dusk.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Licensed to Launder: ពន្លឺ Ponleu">
+<meta name="twitter:description" content="Ten institutions licensed by the National Bank of Cambodia were designated by the United States and the United Kingdom over scam and money-laundering links. In every case, the licence was withdrawn only after a foreign government acted.">
+<meta name="twitter:image" content="https://ponleu-kh.github.io/assets/hero-dusk.jpg">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <a class="brand" href="index.html"><span class="km-name">ពន្លឺ</span><span class="en-name">PONLEU</span></a>
+      <div class="toggle" role="group" aria-label="Language"><button type="button" data-set-lang="en" class="active">EN</button><button type="button" data-set-lang="km">ខ្មែរ</button></div>
+      <span class="note">Report No. 1 · Banking &amp; the scam economy</span>
+    </div>
+  </div>
+</header>
+<div class="hero-band">
+  <div class="wrap">
+    <div class="lang-block" data-lang="en">
+  <div class="kicker">Investigation, The National Bank of Cambodia</div>
+  <h1>Licensed to Launder</h1>
+  <p class="subtitle">How Cambodia's central bank licensed the scam economy's banks, and moved only when foreign governments did</p>
+
+  <p class="standfirst">Ten financial institutions licensed by the National Bank of Cambodia (NBC) have been designated by the United States or the United Kingdom over links to scam compounds and money laundering, or closed in the same enforcement wave. In every case, the Cambodian licence was withdrawn only after a foreign government acted, in one case fourteen months after the NBC had quietly revoked it, and in two cases not at all. This report documents each case from the public record: the designations, the filings, the central bank's own statements, and what happened to the customers.</p>
+    </div>
+<div class="lang-block" data-lang="km" hidden>
+      <div class="kicker">ការស៊ើបអង្កេត, ធនាគារជាតិនៃកម្ពុជា</div>
+      <h1>អាជ្ញាប័ណ្ណសម្រាប់លាងលុយ</h1>
+      <p class="subtitle">របៀបដែលធនាគារជាតិនៃកម្ពុជាបានផ្ដល់អាជ្ញាប័ណ្ណឱ្យធនាគារនៃសេដ្ឋកិច្ចបោកប្រាស់, ហើយធ្វើសកម្មភាពតែបន្ទាប់ពីរដ្ឋាភិបាលបរទេសបានធ្វើមុន</p>
+      <p class="standfirst">គ្រឹះស្ថានហិរញ្ញវត្ថុចំនួនដប់ ដែលទទួលបានអាជ្ញាប័ណ្ណពីធនាគារជាតិនៃកម្ពុជា (ធ.ជ.ក.) ត្រូវបានសហរដ្ឋអាមេរិក ឬចក្រភពអង់គ្លេស ដាក់ទណ្ឌកម្ម ពីបទពាក់ព័ន្ធនឹងមជ្ឈមណ្ឌលបោកប្រាស់ និងការលាងលុយ ឬត្រូវបានបិទក្នុងរលកអនុវត្តច្បាប់ដូចគ្នា។ ក្នុងគ្រប់ករណីទាំងអស់ អាជ្ញាប័ណ្ណនៅកម្ពុជាត្រូវបានដកហូតតែបន្ទាប់ពីរដ្ឋាភិបាលបរទេសបានធ្វើសកម្មភាពមុន, ក្នុងករណីមួយ គឺដប់បួនខែបន្ទាប់ពី ធ.ជ.ក. បានដកហូតវាដោយស្ងៀមស្ងាត់ និងក្នុងពីរករណី គឺមិនបានដកហូតទាល់តែសោះ។ របាយការណ៍នេះកត់ត្រាគ្រប់ករណីទាំងអស់ពីឯកសារសាធារណៈ៖ ការដាក់ទណ្ឌកម្ម ឯកសារបណ្ដឹង សេចក្ដីថ្លែងការណ៍របស់ធនាគារកណ្ដាលផ្ទាល់ និងអ្វីដែលបានកើតឡើងចំពោះអតិថិជន។</p>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+<article class="lang-block" data-lang="en">
+
+
+  <div class="findings">
+    <h2>Key findings</h2>
+    <ol>
+      <li><strong>Ten institutions.</strong> Seven were designated as institutions in their own right by the US Treasury's OFAC, the US financial-crimes agency FinCEN, or the UK's OFSI. One, H-Pay Service PLC, was licensed by the NBC as the successor to a designated group after that group's licence had already been revoked. One, Panda Commercial Bank, was never designated but was chaired by the head of the designated Huione Group and closed in the same wave. One, iBank, remains licensed on the strength of reporting, not designation.</li>
+      <li><strong>The sequence never varies.</strong> Every NBC revocation in this record followed a foreign designation or foreign enforcement move, by weeks, by months, in one case by eleven months. The NBC has never publicly cited scam links as the ground for any revocation.</li>
+      <li><strong>A revocation concealed for fourteen months.</strong> The NBC revoked Huione Pay's licence on 25 September 2024 and announced nothing. The company traded on under a new name. The NBC confirmed the revocation publicly only at the start of December 2025, after a nationwide run on the firm.</li>
+      <li><strong>Reassurance for a designated bank.</strong> On 18 October 2025, four days after the United States and United Kingdom designated Chen Zhi and his Prince Group, and while depositors were withdrawing funds, <a href="https://nbc.gov.kh/en/news" target="_blank" rel="noopener">the NBC publicly vouched for the banking system's "strict precautionary measures" and "sufficient liquidity"</a> and promised to keep Prince Bank's accounts operating. No supervisory measure followed for 80 days. The licence was withdrawn in the days around Chen Zhi's arrest and extradition to China on 6 January 2026; the NBC's liquidation notice is dated 8 January 2026.</li>
+      <li><strong>Two designated or named institutions are still operating</strong> on active NBC licences: Anco Specialized Bank, placed on the US sanctions list in April 2026, and iBank, named in reporting on a UK designation of its former parent structure.</li>
+      <li><strong>The customers absorbed the difference.</strong> Cambodia has no deposit insurance scheme. Depositors of Prince Bank and Panda Bank were eventually repaid in full or near-full through NBC-supervised liquidations. Customers of Huione Pay and H-Pay, a payment platform, not a bank, were told by the NBC in March 2026 that there was "no sufficient basis" to recognise them as creditors and were sent to court. Some 1,297 registered claimants assert about US$31 million, plus about US$20 million in frozen cryptocurrency. No recovery for them is recorded.</li>
+    </ol>
+  </div>
+
+  <h2>1. The ten institutions</h2>
+  <table>
+    <tr><th>Institution</th><th>NBC licence</th><th>Designated by</th><th>NBC outcome</th></tr>
+    <tr><td>Prince Bank Plc</td><td>Commercial bank, 18 Jul 2018</td><td><a href="https://home.treasury.gov/news/press-releases/sb0278" target="_blank" rel="noopener">OFAC, 14 Oct 2025</a></td><td>Revoked; <a href="https://nbc.gov.kh/en/news" target="_blank" rel="noopener">liquidation notice 8 Jan 2026</a></td></tr>
+    <tr><td>Huione Pay Plc</td><td>Payment institution, Jul 2018</td><td><a href="https://www.fincen.gov/news/news-releases/fincen-issues-final-rule-severing-huione-group-us-financial-system" target="_blank" rel="noopener">FinCEN §311 final rule, 14 Oct 2025</a></td><td>Revoked 25 Sep 2024, unannounced; liquidation completed Oct 2025</td></tr>
+    <tr><td>H-Pay Service PLC</td><td>Payment institution, first listed Jun 2025</td><td><a href="https://www.govinfo.gov/content/pkg/FR-2026-06-25/html/2026-12794.htm" target="_blank" rel="noopener">Named in FinCEN's proposed successor rule, Jun 2026</a></td><td>Revoked by decision dated 20 Mar 2026; later found insolvent</td></tr>
+    <tr><td>HH Bank Cambodia Plc (Heng He Bank)</td><td>Commercial bank, recognised 1 Feb 2021</td><td><a href="https://home.treasury.gov/news/press-releases/sb0237" target="_blank" rel="noopener">OFAC, 8 Sep 2025</a></td><td>Revoked 3 Aug 2026</td></tr>
+    <tr><td>Panda Commercial Bank Plc</td><td>Commercial bank, 2019</td><td>Not designated</td><td>Revoked Feb 2026, on stated prudential grounds</td></tr>
+    <tr><td>Heng Feng (Cambodia) Bank Plc</td><td>Commercial bank, launched Sep 2022</td><td><a href="https://home.treasury.gov/news/press-releases/sb0469" target="_blank" rel="noopener">OFAC, 23 Apr 2026</a></td><td>Revoked 3 Aug 2026</td></tr>
+    <tr><td>Anco Specialized Bank Ltd</td><td>Specialised bank, est. 2006</td><td><a href="https://home.treasury.gov/news/press-releases/sb0469" target="_blank" rel="noopener">OFAC, 23 Apr 2026</a></td><td><strong>None, still operating</strong></td></tr>
+    <tr><td>CCU Commercial Bank Plc</td><td>Commercial bank, licence B-64, 29 Apr 2022</td><td><a href="https://home.treasury.gov/news/press-releases/sb0538" target="_blank" rel="noopener">OFAC, 23 Jun 2026</a></td><td>Revoked 3 Aug 2026</td></tr>
+    <tr><td>Tian Xu International Technology Plc (CoolCash)</td><td>Payment institution, 27 May 2024</td><td><a href="https://assets.publishing.service.gov.uk/media/69c4ff3193cc6e8b87a6f6ee/Sanctions_Notice__Global_Human_Rights__26_March_2026.pdf" target="_blank" rel="noopener">UK OFSI, 26 Mar 2026</a>; <a href="https://content.govdelivery.com/accounts/USTREAS/bulletins/431c714" target="_blank" rel="noopener">OFAC, 5 Nov 2026</a></td><td>Revoked 3 Aug 2026; notice published 10 to 11 Sep 2026</td></tr>
+    <tr><td>iBank (Cambodia) Plc, formerly B.I.C Bank</td><td>Commercial bank, acquired 2020, rebranded 2025</td><td>Not designated</td><td><strong>None, still operating</strong></td></tr>
+  </table>
+
+  <p><strong>Prince Bank</strong> was Chen Zhi's bank. The NBC granted it a commercial banking licence on 18 July 2018; Chen chaired it until 10 December 2024 and remained its majority owner. On 14 October 2025 <a href="https://home.treasury.gov/news/press-releases/sb0278" target="_blank" rel="noopener">OFAC designated the bank itself</a>, as owned or controlled by Chen Zhi, in the 146-target Prince Group action. The criminal conduct alleged against the group is set out in <a href="https://www.justice.gov/usao-edny/pr/chairman-prince-group-indicted-operating-cambodian-forced-labor-scam-compounds-engaged" target="_blank" rel="noopener">a US federal indictment (EDNY, 25-CR-312)</a>; it remains allegation, not adjudication.</p>
+
+  <p><strong>Huione Pay</strong> received its payment-institution licence in the same month, July 2018. Its owners of record in the liquidator's documents were Li Xiong (62%) and Hun To (30%). <a href="https://www.fincen.gov/news/news-releases/fincen-issues-final-rule-severing-huione-group-us-financial-system" target="_blank" rel="noopener">FinCEN's final rule of 14 October 2025</a> found that the Huione Group had laundered at least US$4 billion in illicit proceeds between August 2021 and January 2025, including proceeds of North Korean cyber-heists and of scams, and severed the group from the US financial system.</p>
+
+  <p><strong>H-Pay Service PLC</strong> is the case that sharpens the licensing question. Separately incorporated in October 2024, it first appears on the NBC's own list of licensed payment institutions in June 2025, that is, after the NBC had revoked Huione Pay's licence and after FinCEN had first proposed action against the group. The NBC revoked H-Pay's licence by a decision dated 20 March 2026; its liquidator later found the company insolvent. The NBC's public account of December 2025 described H-Pay simply as the name Huione Pay "adopted" after liquidation, and never mentioned the successor's separate licence.</p>
+
+  <p><strong>HH Bank</strong> (Heng He Bank) was majority-owned by Chen Al Len and Su Liangsheng, whom <a href="https://home.treasury.gov/news/press-releases/sb0237" target="_blank" rel="noopener">OFAC designated on 8 September 2025</a> together with the bank, citing their roles in the Heng He structure around the Pursat scam compound developed by M D S Heng He, chaired by Try Pheap. The NBC revoked the licence on 3 August 2026, eleven months later.</p>
+
+  <p><strong>Panda Commercial Bank</strong> was never designated. It is in this report because of who ran it: Li Xiong, chairman of the Huione Group, chaired Panda until October 2024 and lent it US$25 million interest-free; Hun To sat on its board. The NBC revoked its licence in February 2026, stating that its financial condition had deteriorated. Readers should weigh that placement for themselves: the link runs through people, not a designation.</p>
+
+  <p><strong>Heng Feng Bank</strong> was controlled by Sai Aung Linn and co-owned at group level with Aik Paung, of the Xihu casino group. <a href="https://home.treasury.gov/news/press-releases/sb0469" target="_blank" rel="noopener">OFAC designated the bank on 23 April 2026</a> and recorded that it "directs customers to collect foreign exchange at Xihu's casino counter, reflecting the intertwined nature of the scam and money-laundering infrastructure." Revoked 3 August 2026.</p>
+
+  <p><strong>Anco Specialized Bank</strong> was <a href="https://home.treasury.gov/news/press-releases/sb0469" target="_blank" rel="noopener">designated by OFAC on the same day, 23 April 2026</a>, as owned or controlled by its chairman, the senator Kok An. OFAC did not directly link the bank itself to illicit activity; the ground was ownership and control. The NBC has taken no action. Anco operates today on an active NBC licence, and was photographed open for business a week after its designation.</p>
+
+  <blockquote>"Inclusion on the OFAC list does not by itself mean an entity has engaged in criminal activity."<span class="attrib"><a href="https://nbc.gov.kh/en/news" target="_blank" rel="noopener">The National Bank of Cambodia</a>, August 2026, on its position that each case is assessed through Cambodia's own confidential process</span></blockquote>
+
+  <p><strong>CCU Commercial Bank</strong> was chaired and roughly 98%-owned by Chen Bo, a director of at least six designated Prince Group companies. <a href="https://home.treasury.gov/news/press-releases/sb0538" target="_blank" rel="noopener">OFAC designated Chen and the bank on 23 June 2026</a>; the NBC revoked the licence on 3 August 2026. Cambodia's official company registration records later showed CCU's record with the status "vanished."</p>
+
+  <p><strong>Tian Xu International Technology</strong>, trading as CoolCash, received its NBC payment licence on 27 May 2024, granted to a company controlled by Chen Bo while he was already a director across the Prince Group. <a href="https://assets.publishing.service.gov.uk/media/69c4ff3193cc6e8b87a6f6ee/Sanctions_Notice__Global_Human_Rights__26_March_2026.pdf" target="_blank" rel="noopener">The UK designated it on 26 March 2026</a>; the NBC's own published register still listed it two months later. The NBC revoked the licence on 3 August 2026 but published the notice only on 10 to 11 September 2026, thirty-eight days after the decision. <a href="https://content.govdelivery.com/accounts/USTREAS/bulletins/431c714" target="_blank" rel="noopener">OFAC added its own designation on 5 November 2026</a>.</p>
+
+  <p><strong>iBank</strong>, formerly B.I.C Bank, is the weakest-documented entry, and this report says so. <a href="https://www.occrp.org/en/feature/cambodia-cracked-down-on-banks-allegedly-linked-to-cyber-scams-the-imf-says-the-problem-persists" target="_blank" rel="noopener">OCCRP has reported</a> that the UK Treasury named B.I.C Bank as a subsidiary of a Cambodian company sanctioned over cyber-scam and trafficking allegations; the parent is not named in the reporting retrieved, and neither the bank nor its chairman, Yim Leak, is under US or UK designation. Yim Leak faces asset freezes and criminal complaints in Thailand, which he denies through US counsel as "guilt by association." The NBC has not moved against the bank. It is included so that the record of what is known, and how firmly, is complete.</p>
+
+  <p class="note">Checked and excluded: Chief (Cambodia) Commercial Bank, placed under NBC provisional administration in September 2026, appears in none of the designation rounds and no scam link was found; it is excluded, and the exclusion is recorded here so it can be audited.</p>
+
+  <h2>2. The pattern: designation first, revocation after</h2>
+  <p>Read the dates in sequence and a single rhythm emerges. Huione Pay: licence revoked in September 2024, but silently, and only after NBC inspections; the public learned of it fourteen months later. Prince Bank: designated 14 October 2025; <a href="https://nbc.gov.kh/en/news" target="_blank" rel="noopener">NBC liquidation notice 8 January 2026</a>, in the week China took custody of Chen Zhi. HH Bank: designated September 2025; revoked August 2026. Heng Feng: designated April 2026; revoked August 2026. CCU: designated June 2026; revoked August 2026. Tian Xu: designated by the UK in March 2026; revoked in August, announced in September.</p>
+  <p>Three banks fell on a single day, 3 August 2026. Together they held, by the NBC's own figures, about 0.5% of the system's assets, deposits and loans, small institutions, closed in a batch, months after Washington and London had acted. <a href="https://www.imf.org/en/news/articles/2026/09/28/pr26307-cambodia-imf-executive-board-concludes-2026-article-iv-consultation" target="_blank" rel="noopener">The IMF's 2026 Article IV review of Cambodia</a> urged the authorities "to urgently identify and address potential links between criminal activity and banks and close significant gaps in the licensing frameworks."</p>
+  <p>The NBC has never, in any of these cases, publicly engaged the substance of the US or UK allegations. It has never named Chen Zhi or Li Xiong. Its stated grounds have been prudential throughout: non-compliance, deteriorated financial condition. And in the one case where it spoke at length in a bank's defence, Prince Bank, 18 October 2025, it spoke to reassure.</p>
+  <p>What the licensing files of July 2018 would show, the fit-and-proper assessments on which Prince Bank and Huione Pay were licensed in the same month, to men later designated and extradited, is not public. They remain the documentary hinge between an open door and a protected one.</p>
+
+  <div class="band"><div class="band-km">ពន្លឺ</div><p>"A licence is an abstraction until it fails. Then it is a queue of people outside a headquarters building."</p></div>
+
+  <h2>3. The people who paid: the customers</h2>
+  <p>A licence is an abstraction until it fails. Then it is a queue of people outside a headquarters building.</p>
+  <p>Prince Bank's depositors were frozen out for months and then repaid in full: payouts under the Banking Law liquidation began on 23 March 2026, and nearly all had been repaid by late June. Panda's depositors were told to expect about 96% in the first phase. The machinery of an NBC-supervised bank liquidation, once started, worked.</p>
+  <p>Huione's customers were on the other side of a legal line. A payment-institution licence is not a banking licence, and when the platform failed, the NBC's position, set out in its letter of 24 March 2026, four days after it revoked the successor's licence, was that there was "no sufficient basis" to recognise some 1,297 registered claimants as creditors. Their claims, about US$31 million plus about US$20 million in frozen USDT, belonged in court. The Huione liquidator, meanwhile, had distributed the residual US$1,189,235.51 to the shareholders, over US$1 million of it to Li Xiong, while declaring creditor claims settled. No recovery by the claimants is recorded. One report, by Nikkei Asia, says the NBC compensated some 62,000 Huione customers with over US$1 million in November 2024; Ponleu could not verify that claim against any second source, and it sits unresolved against the claimants' own record. Cambodia has no deposit insurance scheme to stand behind either group.</p>
+  <p>The customers protested. Gatherings outside NBC headquarters began in late 2025. On 27 April 2026 about 140 protesters clashed with security; at least two were injured. Two representatives, Suon Sovanthai and Vath Makara, were arrested and charged with incitement and obstructing traffic, and held in pre-trial detention. A Chinese customer with about US$300,000 frozen was detained after a protest in July 2026; what happened to him is not recorded.</p>
+
+  <h2>4. What the National Bank said</h2>
+  <p>The NBC's public record, in its own sequence, is short enough to state plainly.</p>
+  <p>On 18 October 2025, with Prince Bank designated and its depositors withdrawing, the NBC vouched for the system's precautionary measures and liquidity and promised the bank's accounts would keep operating. At the start of December 2025, fourteen months after the fact, it confirmed that Huione Pay's licence had been revoked in September 2024, framing H-Pay as a mere change of name and omitting the successor's separate licence. In August 2026, as it revoked three licences in a day, it explained that an OFAC listing "does not by itself mean an entity has engaged in criminal activity," and that each case is assessed through Cambodia's own confidential process.</p>
+  <p>Each statement is defensible in isolation. Together they describe a regulator whose public voice was used to calm, to omit, and to defer, and whose coercive powers moved only in the wake of foreign ones.</p>
+
+  <h2>5. Timeline</h2>
+  <ul class="timeline">
+    <li><strong>Jul 2018</strong> NBC grants Prince Bank a commercial banking licence (18 Jul) and Huione Pay a payment-institution licence in the same month.</li>
+    <li><strong>2019</strong> Panda Commercial Bank licensed; Li Xiong is chairman.</li>
+    <li><strong>1 Feb 2021</strong> HH Bank recognised as a financial institution by the NBC.</li>
+    <li><strong>27 May 2024</strong> NBC licenses Tian Xu International Technology (CoolCash), controlled by Chen Bo.</li>
+    <li><strong>25 Sep 2024</strong> NBC revokes Huione Pay's licence. Nothing is announced.</li>
+    <li><strong>10 Dec 2024</strong> Chen Zhi's chairmanship of Prince Bank ends (registration record); he remains majority owner.</li>
+    <li><strong>May to Oct 2025</strong> FinCEN proposes (1 May) then finalises (14 Oct) its §311 rule against the Huione Group: at least US$4bn laundered, Aug 2021 to Jan 2025.</li>
+    <li><strong>Jun 2025</strong> H-Pay Service PLC first appears on the NBC's list of licensed payment institutions.</li>
+    <li><strong>8 Sep 2025</strong> OFAC designates HH Bank and its owners Chen Al Len and Su Liangsheng.</li>
+    <li><strong>14 Oct 2025</strong> OFAC designates Prince Bank and Chen Zhi in the Prince Group action.</li>
+    <li><strong>18 Oct 2025</strong> NBC publicly reassures on Prince Bank. No supervisory measure follows for 80 days.</li>
+    <li><strong>Dec 2025</strong> NBC publicly confirms the Huione Pay revocation, ~14 months after the decision.</li>
+    <li><strong>6 to 8 Jan 2026</strong> Chen Zhi arrested and extradited to China; NBC revokes Prince Bank's licence (liquidation notice dated 8 Jan).</li>
+    <li><strong>Feb 2026</strong> NBC revokes Panda Bank's licence on stated prudential grounds.</li>
+    <li><strong>20 Mar 2026</strong> NBC's revocation decision for H-Pay; four days later its letter tells Huione claimants there is "no sufficient basis" to recognise them.</li>
+    <li><strong>24 Mar 2026</strong> Prince Bank depositor payouts begin; nearly all repaid by late June.</li>
+    <li><strong>26 Mar 2026</strong> UK OFSI designates Tian Xu / CoolCash.</li>
+    <li><strong>23 Apr 2026</strong> OFAC designates Heng Feng Bank and Anco Specialized Bank in the Kok An network action.</li>
+    <li><strong>27 Apr 2026</strong> Protest outside NBC HQ turns violent; two representatives arrested and charged.</li>
+    <li><strong>23 Jun 2026</strong> OFAC designates CCU Commercial Bank and Chen Bo. <a href="https://www.govinfo.gov/content/pkg/FR-2026-06-25/html/2026-12794.htm" target="_blank" rel="noopener">FinCEN proposes naming H-Pay expressly in its rule</a>.</li>
+    <li><strong>3 Aug 2026</strong> NBC revokes the licences of HH Bank, Heng Feng Bank, CCU Bank and Tian Xu in a single wave (Tian Xu notice published 10 to 11 Sep).</li>
+    <li><strong>5 Nov 2026</strong> OFAC designates Tian Xu in the fourth Prince Group round.</li>
+    <li><strong>Today</strong> Anco (designated) and iBank (named in reporting) still operate on active NBC licences.</li>
+  </ul>
+
+  <h2>6. Method, sources, and what this record does not establish</h2>
+  <p>Ponleu's standard is documents first. This report rests on the public record: US Treasury and OFAC designation notices and SDN entries (<a href="https://home.treasury.gov/news/press-releases/sb0237" target="_blank" rel="noopener">8 Sep 2025</a>; <a href="https://home.treasury.gov/news/press-releases/sb0278" target="_blank" rel="noopener">14 Oct 2025</a>; <a href="https://home.treasury.gov/news/press-releases/sb0469" target="_blank" rel="noopener">23 Apr 2026</a>; <a href="https://home.treasury.gov/news/press-releases/sb0538" target="_blank" rel="noopener">23 Jun 2026</a>; <a href="https://content.govdelivery.com/accounts/USTREAS/bulletins/431c714" target="_blank" rel="noopener">5 Nov 2026</a>); FinCEN's finding, <a href="https://www.fincen.gov/news/news-releases/fincen-issues-final-rule-severing-huione-group-us-financial-system" target="_blank" rel="noopener">final rule</a> and <a href="https://www.govinfo.gov/content/pkg/FR-2026-06-25/html/2026-12794.htm" target="_blank" rel="noopener">proposed successor amendment</a> on the Huione Group (2025 to 2026); <a href="https://assets.publishing.service.gov.uk/media/69c4ff3193cc6e8b87a6f6ee/Sanctions_Notice__Global_Human_Rights__26_March_2026.pdf" target="_blank" rel="noopener">the UK OFSI action of 26 Mar 2026</a>; NBC instruments and statements as published (including its press releases of Dec 2025 and Aug 2026 and its Annual Supervision Report 2025); the institutions' own annual reports (Prince Bank 2019/2021; CCU 2022/2024; Panda via reporting; Anco 2021); the Huione Pay liquidation reporting of Reachs &amp; Partners; Cambodia's official company registration records; and reporting by <a href="https://www.occrp.org/en/feature/cambodia-cracked-down-on-banks-allegedly-linked-to-cyber-scams-the-imf-says-the-problem-persists" target="_blank" rel="noopener">OCCRP</a>, Kharon, Kiripost, CamboJA, Mekong Independent and Nikkei Asia, each attributed where relied on. Designations are administrative actions and are reported as such; the conduct they allege remains allegation unless and until a court decides it.</p>
+  <p>Three things this record does <strong>not</strong> establish, stated as plainly as the findings. First, it does not establish that the NBC, as an institution, intended to protect scam operations; it establishes licensing, concealment of one revocation, public reassurance for a designated bank, uniformly reactive timing, and unequal outcomes for customers. Intent is a further claim, and Ponleu does not print it on this evidence. Second, no public source retrieved shows a named scam compound holding a named account at a named bank; the account-level plumbing is documented for the Huione Group alone, in FinCEN's rule. Third, several details remain unsettled against primary instruments: two revocation dates (Panda Bank; the Prince Bank delicensing-versus-notice dates) and the exact grant date of H-Pay's licence, which rests on FinCEN's citations to the NBC's own lists because the NBC's list document could not be read directly. Where this report could not verify, it says so in place.</p>
+  <p>Corrections: if any fact here is wrong, Ponleu will correct it on this page, with the date and what changed.</p>
+</article>
+
+<article class="lang-block" data-lang="km" hidden>
+  <div class="findings">
+    <h2>ការរកឃើញសំខាន់ៗ</h2>
+    <ol>
+      <li><strong>គ្រឹះស្ថានចំនួនដប់។</strong> ប្រាំពីរគ្រឹះស្ថានត្រូវបានដាក់ទណ្ឌកម្មជាគ្រឹះស្ថានផ្ទាល់ ដោយការិយាល័យគ្រប់គ្រងទ្រព្យសម្បត្តិបរទេស (OFAC) នៃក្រសួងរតនាគារសហរដ្ឋអាមេរិក ដោយទីភ្នាក់ងារប្រឆាំងឧក្រិដ្ឋកម្មហិរញ្ញវត្ថុ FinCEN ឬដោយការិយាល័យ OFSI នៃចក្រភពអង់គ្លេស។ មួយគ្រឹះស្ថាន, H-Pay Service PLC, ត្រូវបាន ធ.ជ.ក. ផ្ដល់អាជ្ញាប័ណ្ណ ក្នុងនាមជាអ្នកស្នងបន្តនៃក្រុមហ៊ុនដែលត្រូវបានដាក់ទណ្ឌកម្ម បន្ទាប់ពីអាជ្ញាប័ណ្ណរបស់ក្រុមហ៊ុនមុនត្រូវបានដកហូតរួច។ មួយគ្រឹះស្ថាន គឺធនាគារ Panda Commercial Bank មិនដែលត្រូវបានដាក់ទណ្ឌកម្មទេ ប៉ុន្តែត្រូវបានដឹកនាំដោយប្រធាននៃ Huione Group ដែលត្រូវបានដាក់ទណ្ឌកម្ម ហើយត្រូវបានបិទក្នុងរលកដូចគ្នា។ មួយគ្រឹះស្ថានទៀត គឺ iBank នៅតែមានអាជ្ញាប័ណ្ណ ដោយផ្អែកលើការរាយការណ៍ព័ត៌មាន មិនមែនការដាក់ទណ្ឌកម្មទេ។</li>
+      <li><strong>លំដាប់នៃព្រឹត្តិការណ៍មិនដែលប្រែប្រួល។</strong> រាល់ការដកហូតអាជ្ញាប័ណ្ណរបស់ ធ.ជ.ក. ក្នុងកំណត់ត្រានេះ សុទ្ធតែធ្វើឡើងបន្ទាប់ពីការដាក់ទណ្ឌកម្ម ឬសកម្មភាពអនុវត្តច្បាប់របស់បរទេស, ខ្លះយឺតប៉ុន្មានសប្ដាហ៍ ខ្លះប៉ុន្មានខែ ហើយក្នុងករណីមួយ គឺដប់មួយខែ។ ធ.ជ.ក. មិនដែលបានលើកឡើងជាសាធារណៈនូវទំនាក់ទំនងនឹងការបោកប្រាស់ ធ្វើជាមូលហេតុនៃការដកហូតអាជ្ញាប័ណ្ណណាមួយឡើយ។</li>
+      <li><strong>ការដកហូតអាជ្ញាប័ណ្ណដែលត្រូវបានលាក់បាំងដប់បួនខែ។</strong> ធ.ជ.ក. បានដកហូតអាជ្ញាប័ណ្ណរបស់ Huione Pay នៅថ្ងៃទី២៥ ខែកញ្ញា ឆ្នាំ២០២៤ ដោយមិនបានប្រកាសអ្វីទាំងអស់។ ក្រុមហ៊ុននោះបានបន្តធ្វើពាណិជ្ជកម្មក្រោមឈ្មោះថ្មី។ ធ.ជ.ក. បានបញ្ជាក់ជាសាធារណៈនូវការដកហូតនោះតែនៅដើមខែធ្នូ ឆ្នាំ២០២៥ បន្ទាប់ពីមានការដកប្រាក់យ៉ាងគំហុកនៅទូទាំងប្រទេសពីក្រុមហ៊ុននោះ។</li>
+      <li><strong>ការធានាសម្រាប់ធនាគារដែលត្រូវបានដាក់ទណ្ឌកម្ម។</strong> នៅថ្ងៃទី១៨ ខែតុលា ឆ្នាំ២០២៥ បួនថ្ងៃបន្ទាប់ពីសហរដ្ឋអាមេរិក និងចក្រភពអង់គ្លេស បានដាក់ទណ្ឌកម្មលើ លោក Chen Zhi និង Prince Group របស់គាត់, ហើយខណៈដែលអ្នកដាក់ប្រាក់បញ្ញើកំពុងដកប្រាក់ចេញ, ធ.ជ.ក. <a href="https://nbc.gov.kh/en/news" target="_blank" rel="noopener">បានធានាជាសាធារណៈនូវ «វិធានការប្រុងប្រយ័ត្នយ៉ាងតឹងរ៉ឹង» និង «សន្ទនីយភាពគ្រប់គ្រាន់»</a> នៃប្រព័ន្ធធនាគារ ហើយបានសន្យាថានឹងរក្សាគណនីរបស់ Prince Bank ឱ្យបន្តដំណើរការ។ គ្មានវិធានការត្រួតពិនិត្យណាមួយត្រូវបានធ្វើឡើងអស់រយៈពេល ៨០ ថ្ងៃ។ អាជ្ញាប័ណ្ណត្រូវបានដកហូតក្នុងអំឡុងថ្ងៃដែល លោក Chen Zhi ត្រូវបានចាប់ខ្លួន និងបញ្ជូនទៅប្រទេសចិន នៅថ្ងៃទី៦ ខែមករា ឆ្នាំ២០២៦។ សេចក្ដីជូនដំណឹងអំពីការរំលាយរបស់ ធ.ជ.ក. មានកាលបរិច្ឆេទថ្ងៃទី៨ ខែមករា ឆ្នាំ២០២៦។</li>
+      <li><strong>គ្រឹះស្ថានពីរដែលត្រូវបានដាក់ទណ្ឌកម្ម ឬត្រូវបានលើកឡើង នៅតែបន្តដំណើរការ</strong> ដោយមានអាជ្ញាប័ណ្ណសកម្មរបស់ ធ.ជ.ក.៖ ធនាគារឯកទេស Anco ដែលត្រូវបានដាក់ក្នុងបញ្ជីទណ្ឌកម្មរបស់សហរដ្ឋអាមេរិកនៅខែមេសា ឆ្នាំ២០២៦ និង iBank ដែលត្រូវបានលើកឡើងក្នុងការរាយការណ៍អំពីការដាក់ទណ្ឌកម្មរបស់ចក្រភពអង់គ្លេសលើរចនាសម្ព័ន្ធក្រុមហ៊ុនមេពីមុនរបស់ខ្លួន។</li>
+      <li><strong>អតិថិជនជាអ្នកទទួលរងផលប៉ះពាល់។</strong> កម្ពុជាមិនមានគម្រោងធានារ៉ាប់រងប្រាក់បញ្ញើទេ។ អ្នកដាក់ប្រាក់បញ្ញើនៅ Prince Bank និង Panda Bank ទទួលបានប្រាក់វិញទាំងស្រុង ឬស្ទើរតែទាំងស្រុង តាមរយៈការរំលាយក្រោមការត្រួតពិនិត្យរបស់ ធ.ជ.ក.។ រីឯអតិថិជនរបស់ Huione Pay និង H-Pay, ដែលជាវេទិកាទូទាត់ មិនមែនជាធនាគារ, ត្រូវបាន ធ.ជ.ក. ប្រាប់នៅខែមីនា ឆ្នាំ២០២៦ ថា «គ្មានមូលដ្ឋានគ្រប់គ្រាន់» ដើម្បីទទួលស្គាល់ពួកគេជាអ្នកទាមទារសំណង ហើយត្រូវបានបញ្ជូនទៅតុលាការ។ អ្នកទាមទារដែលបានចុះឈ្មោះប្រមាណ ១.២៩៧ នាក់ ទាមទារប្រហែល ៣១ លានដុល្លារអាមេរិក បូករួមទាំងរូបិយប័ណ្ណគ្រីបតូប្រហែល ២០ លានដុល្លារដែលត្រូវបានបង្កក។ គ្មានការទទួលបានសំណងណាមួយសម្រាប់ពួកគេត្រូវបានកត់ត្រាឡើយ។</li>
+    </ol>
+  </div>
+
+  <h2>១. គ្រឹះស្ថានទាំងដប់</h2>
+  <table>
+    <tr><th>គ្រឹះស្ថាន</th><th>អាជ្ញាប័ណ្ណ ធ.ជ.ក.</th><th>ដាក់ទណ្ឌកម្មដោយ</th><th>លទ្ធផលពី ធ.ជ.ក.</th></tr>
+    <tr><td>Prince Bank Plc</td><td>ធនាគារពាណិជ្ជ ១៨ កក្កដា ២០១៨</td><td><a href="https://home.treasury.gov/news/press-releases/sb0278" target="_blank" rel="noopener">OFAC ១៤ តុលា ២០២៥</a></td><td>ដកហូត; <a href="https://nbc.gov.kh/en/news" target="_blank" rel="noopener">សេចក្ដីជូនដំណឹងរំលាយ ៨ មករា ២០២៦</a></td></tr>
+    <tr><td>Huione Pay Plc</td><td>គ្រឹះស្ថានទូទាត់ កក្កដា ២០១៨</td><td><a href="https://www.fincen.gov/news/news-releases/fincen-issues-final-rule-severing-huione-group-us-financial-system" target="_blank" rel="noopener">FinCEN មាត្រា ៣១១ ច្បាប់ចុងក្រោយ ១៤ តុលា ២០២៥</a></td><td>ដកហូត ២៥ កញ្ញា ២០២៤ ដោយគ្មានការប្រកាស; ការរំលាយបានបញ្ចប់ តុលា ២០២៥</td></tr>
+    <tr><td>H-Pay Service PLC</td><td>គ្រឹះស្ថានទូទាត់ ចុះបញ្ជីដំបូង មិថុនា ២០២៥</td><td><a href="https://www.govinfo.gov/content/pkg/FR-2026-06-25/html/2026-12794.htm" target="_blank" rel="noopener">ត្រូវបានលើកឡើងក្នុងសំណើច្បាប់ស្នងបន្តរបស់ FinCEN មិថុនា ២០២៦</a></td><td>ដកហូតតាមសេចក្ដីសម្រេចចុះថ្ងៃទី២០ មីនា ២០២៦; ក្រោយមកត្រូវបានរកឃើញថាធនក្ស័យ</td></tr>
+    <tr><td>HH Bank Cambodia Plc (Heng He Bank)</td><td>ធនាគារពាណិជ្ជ ទទួលស្គាល់ ១ កុម្ភៈ ២០២១</td><td><a href="https://home.treasury.gov/news/press-releases/sb0237" target="_blank" rel="noopener">OFAC ៨ កញ្ញា ២០២៥</a></td><td>ដកហូត ៣ សីហា ២០២៦</td></tr>
+    <tr><td>Panda Commercial Bank Plc</td><td>ធនាគារពាណិជ្ជ ២០១៩</td><td>មិនត្រូវបានដាក់ទណ្ឌកម្ម</td><td>ដកហូត កុម្ភៈ ២០២៦ ដោយមូលហេតុប្រុងប្រយ័ត្នតាមការបញ្ជាក់</td></tr>
+    <tr><td>Heng Feng (Cambodia) Bank Plc</td><td>ធនាគារពាណិជ្ជ បើកដំណើរការ កញ្ញា ២០២២</td><td><a href="https://home.treasury.gov/news/press-releases/sb0469" target="_blank" rel="noopener">OFAC ២៣ មេសា ២០២៦</a></td><td>ដកហូត ៣ សីហា ២០២៦</td></tr>
+    <tr><td>Anco Specialized Bank Ltd</td><td>ធនាគារឯកទេស បង្កើត ២០០៦</td><td><a href="https://home.treasury.gov/news/press-releases/sb0469" target="_blank" rel="noopener">OFAC ២៣ មេសា ២០២៦</a></td><td><strong>គ្មានសកម្មភាព, នៅតែដំណើរការ</strong></td></tr>
+    <tr><td>CCU Commercial Bank Plc</td><td>ធនាគារពាណិជ្ជ អាជ្ញាប័ណ្ណ B-64 ២៩ មេសា ២០២២</td><td><a href="https://home.treasury.gov/news/press-releases/sb0538" target="_blank" rel="noopener">OFAC ២៣ មិថុនា ២០២៦</a></td><td>ដកហូត ៣ សីហា ២០២៦</td></tr>
+    <tr><td>Tian Xu International Technology Plc (CoolCash)</td><td>គ្រឹះស្ថានទូទាត់ ២៧ ឧសភា ២០២៤</td><td><a href="https://assets.publishing.service.gov.uk/media/69c4ff3193cc6e8b87a6f6ee/Sanctions_Notice__Global_Human_Rights__26_March_2026.pdf" target="_blank" rel="noopener">UK OFSI ២៦ មីនា ២០២៦</a>; <a href="https://content.govdelivery.com/accounts/USTREAS/bulletins/431c714" target="_blank" rel="noopener">OFAC ៥ វិច្ឆិកា ២០២៦</a></td><td>ដកហូត ៣ សីហា ២០២៦; សេចក្ដីជូនដំណឹងផ្សព្វផ្សាយ ១០ ដល់ ១១ កញ្ញា ២០២៦</td></tr>
+    <tr><td>iBank (Cambodia) Plc ពីមុន B.I.C Bank</td><td>ធនាគារពាណិជ្ជ ទិញយក ២០២០ ប្ដូរឈ្មោះ ២០២៥</td><td>មិនត្រូវបានដាក់ទណ្ឌកម្ម</td><td><strong>គ្មានសកម្មភាព, នៅតែដំណើរការ</strong></td></tr>
+  </table>
+
+  <p><strong>Prince Bank</strong> គឺជាធនាគាររបស់ លោក Chen Zhi។ ធ.ជ.ក. បានផ្ដល់អាជ្ញាប័ណ្ណធនាគារពាណិជ្ជដល់ធនាគារនេះនៅថ្ងៃទី១៨ ខែកក្កដា ឆ្នាំ២០១៨។ លោក Chen បានធ្វើជាប្រធានធនាគាររហូតដល់ថ្ងៃទី១០ ខែធ្នូ ឆ្នាំ២០២៤ ហើយនៅតែជាម្ចាស់ភាគហ៊ុនភាគច្រើន។ នៅថ្ងៃទី១៤ ខែតុលា ឆ្នាំ២០២៥ <a href="https://home.treasury.gov/news/press-releases/sb0278" target="_blank" rel="noopener">OFAC បានដាក់ទណ្ឌកម្មលើធនាគារនេះផ្ទាល់</a> ក្នុងនាមជាទ្រព្យសម្បត្តិដែលគ្រប់គ្រងដោយ លោក Chen Zhi ក្នុងសកម្មភាពដាក់ទណ្ឌកម្មលើ Prince Group ដែលមានគោលដៅចំនួន ១៤៦។ អំពើឧក្រិដ្ឋដែលត្រូវបានចោទប្រកាន់លើក្រុមនេះ ត្រូវបានរៀបរាប់ក្នុង<a href="https://www.justice.gov/usao-edny/pr/chairman-prince-group-indicted-operating-cambodian-forced-labor-scam-compounds-engaged" target="_blank" rel="noopener">បណ្ដឹងឧក្រិដ្ឋរបស់សហព័ន្ធអាមេរិក (EDNY 25-CR-312)</a>។ វានៅតែជាការចោទប្រកាន់ មិនទាន់ជាការសម្រេចរបស់តុលាការនៅឡើយទេ។</p>
+
+  <p><strong>Huione Pay</strong> បានទទួលអាជ្ញាប័ណ្ណគ្រឹះស្ថានទូទាត់ក្នុងខែដូចគ្នា, ខែកក្កដា ឆ្នាំ២០១៨។ ម្ចាស់ភាគហ៊ុនដែលមានកត់ត្រាក្នុងឯកសាររបស់អ្នករំលាយ គឺ លោក Li Xiong (៦២%) និង លោក Hun To (៣០%)។ <a href="https://www.fincen.gov/news/news-releases/fincen-issues-final-rule-severing-huione-group-us-financial-system" target="_blank" rel="noopener">ច្បាប់ចុងក្រោយរបស់ FinCEN នៅថ្ងៃទី១៤ ខែតុលា ឆ្នាំ២០២៥</a> បានរកឃើញថា Huione Group បានលាងលុយខុសច្បាប់យ៉ាងហោចណាស់ ៤ ពាន់លានដុល្លារអាមេរិក ចន្លោះពីខែសីហា ឆ្នាំ២០២១ ដល់ខែមករា ឆ្នាំ២០២៥ រួមទាំងប្រាក់ដែលបានពីការលួចតាមអ៊ីនធឺណិតរបស់កូរ៉េខាងជើង និងពីការបោកប្រាស់ ហើយបានកាត់ផ្ដាច់ក្រុមនេះចេញពីប្រព័ន្ធហិរញ្ញវត្ថុរបស់សហរដ្ឋអាមេរិក។</p>
+
+  <p><strong>H-Pay Service PLC</strong> គឺជាករណីដែលធ្វើឱ្យសំណួរអំពីការផ្ដល់អាជ្ញាប័ណ្ណកាន់តែច្បាស់។ ក្រុមហ៊ុននេះត្រូវបានចុះបញ្ជីដាច់ដោយឡែកនៅខែតុលា ឆ្នាំ២០២៤ ហើយបានបង្ហាញខ្លួនដំបូងក្នុងបញ្ជីគ្រឹះស្ថានទូទាត់ដែលមានអាជ្ញាប័ណ្ណរបស់ ធ.ជ.ក. ផ្ទាល់ នៅខែមិថុនា ឆ្នាំ២០២៥, ពោលគឺបន្ទាប់ពី ធ.ជ.ក. បានដកហូតអាជ្ញាប័ណ្ណរបស់ Huione Pay រួច ហើយបន្ទាប់ពី FinCEN បានស្នើសកម្មភាពលើក្រុមនេះជាលើកដំបូងរួច។ ធ.ជ.ក. បានដកហូតអាជ្ញាប័ណ្ណរបស់ H-Pay តាមសេចក្ដីសម្រេចចុះថ្ងៃទី២០ ខែមីនា ឆ្នាំ២០២៦។ ក្រោយមក អ្នករំលាយរបស់ក្រុមហ៊ុនបានរកឃើញថាក្រុមហ៊ុននេះធនក្ស័យ។ ការពន្យល់ជាសាធារណៈរបស់ ធ.ជ.ក. នៅខែធ្នូ ឆ្នាំ២០២៥ បានពិពណ៌នា H-Pay ថាគ្រាន់តែជាឈ្មោះដែល Huione Pay បាន «យកមកប្រើ» បន្ទាប់ពីការរំលាយ ហើយមិនដែលបានលើកឡើងពីអាជ្ញាប័ណ្ណដាច់ដោយឡែករបស់អ្នកស្នងបន្តនោះឡើយ។</p>
+
+  <p><strong>HH Bank</strong> (Heng He Bank) មានភាគហ៊ុនភាគច្រើនកាន់កាប់ដោយ លោក Chen Al Len និង លោក Su Liangsheng ដែល <a href="https://home.treasury.gov/news/press-releases/sb0237" target="_blank" rel="noopener">OFAC បានដាក់ទណ្ឌកម្មនៅថ្ងៃទី៨ ខែកញ្ញា ឆ្នាំ២០២៥</a> រួមជាមួយធនាគារនេះ ដោយលើកឡើងពីតួនាទីរបស់ពួកគេក្នុងរចនាសម្ព័ន្ធ Heng He ជុំវិញមជ្ឈមណ្ឌលបោកប្រាស់នៅខេត្តពោធិ៍សាត់ ដែលអភិវឌ្ឍដោយក្រុមហ៊ុន M D S Heng He ក្រោមការដឹកនាំរបស់ លោក Try Pheap។ ធ.ជ.ក. បានដកហូតអាជ្ញាប័ណ្ណនៅថ្ងៃទី៣ ខែសីហា ឆ្នាំ២០២៦, ដប់មួយខែក្រោយមក។</p>
+
+  <p><strong>Panda Commercial Bank</strong> មិនដែលត្រូវបានដាក់ទណ្ឌកម្មទេ។ ធនាគារនេះស្ថិតក្នុងរបាយការណ៍នេះ ដោយសារតែអ្នកដែលបានដឹកនាំវា៖ លោក Li Xiong ប្រធាននៃ Huione Group បានធ្វើជាប្រធានធនាគារ Panda រហូតដល់ខែតុលា ឆ្នាំ២០២៤ ហើយបានឱ្យធនាគារនេះខ្ចីប្រាក់ ២៥ លានដុល្លារដោយគ្មានការប្រាក់។ លោក Hun To ក៏បានអង្គុយក្នុងក្រុមប្រឹក្សាភិបាលរបស់ធនាគារនេះដែរ។ ធ.ជ.ក. បានដកហូតអាជ្ញាប័ណ្ណរបស់ធនាគារនៅខែកុម្ភៈ ឆ្នាំ២០២៦ ដោយបញ្ជាក់ថាស្ថានភាពហិរញ្ញវត្ថុរបស់ធនាគារបានធ្លាក់ចុះ។ អ្នកអានគួរថ្លឹងថ្លែងការដាក់បញ្ចូលនេះដោយខ្លួនឯង៖ ទំនាក់ទំនងនេះឆ្លងតាមរយៈមនុស្ស មិនមែនតាមរយៈការដាក់ទណ្ឌកម្មទេ។</p>
+
+  <p><strong>Heng Feng Bank</strong> ត្រូវបានគ្រប់គ្រងដោយ លោក Sai Aung Linn និងមានម្ចាស់រួមនៅកម្រិតក្រុមហ៊ុនជាមួយ លោក Aik Paung នៃក្រុមកាស៊ីណូ Xihu។ <a href="https://home.treasury.gov/news/press-releases/sb0469" target="_blank" rel="noopener">OFAC បានដាក់ទណ្ឌកម្មលើធនាគារនេះនៅថ្ងៃទី២៣ ខែមេសា ឆ្នាំ២០២៦</a> ហើយបានកត់ត្រាថា ធនាគារនេះ «ណែនាំអតិថិជនឱ្យទៅប្រមូលប្រាក់ប្ដូរប្រាក់បរទេសនៅបញ្ជរកាស៊ីណូរបស់ Xihu ដែលឆ្លុះបញ្ចាំងពីលក្ខណៈប្រទាក់ក្រឡាគ្នានៃហេដ្ឋារចនាសម្ព័ន្ធបោកប្រាស់ និងលាងលុយ»។ អាជ្ញាប័ណ្ណត្រូវបានដកហូតនៅថ្ងៃទី៣ ខែសីហា ឆ្នាំ២០២៦។</p>
+
+  <p><strong>Anco Specialized Bank</strong> ត្រូវបាន <a href="https://home.treasury.gov/news/press-releases/sb0469" target="_blank" rel="noopener">OFAC ដាក់ទណ្ឌកម្មនៅថ្ងៃដូចគ្នា គឺថ្ងៃទី២៣ ខែមេសា ឆ្នាំ២០២៦</a> ក្នុងនាមជាទ្រព្យសម្បត្តិដែលគ្រប់គ្រងដោយប្រធានរបស់ខ្លួន គឺសមាជិកព្រឹទ្ធសភា លោក Kok An។ OFAC មិនបានភ្ជាប់ធនាគារនេះផ្ទាល់ទៅនឹងសកម្មភាពខុសច្បាប់ទេ មូលហេតុគឺកម្មសិទ្ធិ និងការគ្រប់គ្រង។ ធ.ជ.ក. មិនបានធ្វើសកម្មភាពណាមួយទេ។ សព្វថ្ងៃ Anco នៅតែដំណើរការដោយមានអាជ្ញាប័ណ្ណសកម្មរបស់ ធ.ជ.ក. ហើយត្រូវបានថតរូបឃើញថាកំពុងបើកធ្វើពាណិជ្ជកម្ម មួយសប្ដាហ៍បន្ទាប់ពីការដាក់ទណ្ឌកម្មរបស់ខ្លួន។</p>
+
+  <blockquote>«ការត្រូវបានដាក់ក្នុងបញ្ជីរបស់ OFAC មិនមែនមានន័យថាអង្គភាពនោះបានប្រព្រឹត្តសកម្មភាពឧក្រិដ្ឋនោះទេ»<span class="attrib"><a href="https://nbc.gov.kh/en/news" target="_blank" rel="noopener">ធនាគារជាតិនៃកម្ពុជា ខែសីហា ឆ្នាំ២០២៦</a> អំពីជំហររបស់ខ្លួនថា គ្រប់ករណីទាំងអស់ត្រូវបានវាយតម្លៃតាមដំណើរការសម្ងាត់របស់កម្ពុជាផ្ទាល់</span></blockquote>
+
+  <p><strong>CCU Commercial Bank</strong> ត្រូវបានដឹកនាំ និងមានភាគហ៊ុនប្រហែល ៩៨% កាន់កាប់ដោយ លោក Chen Bo ដែលជានាយកនៃក្រុមហ៊ុនយ៉ាងហោចណាស់ប្រាំមួយ ដែលស្ថិតក្នុង Prince Group ដែលត្រូវបានដាក់ទណ្ឌកម្ម។ <a href="https://home.treasury.gov/news/press-releases/sb0538" target="_blank" rel="noopener">OFAC បានដាក់ទណ្ឌកម្មលើ លោក Chen និងធនាគារនេះនៅថ្ងៃទី២៣ ខែមិថុនា ឆ្នាំ២០២៦</a>។ ធ.ជ.ក. បានដកហូតអាជ្ញាប័ណ្ណនៅថ្ងៃទី៣ ខែសីហា ឆ្នាំ២០២៦។ កំណត់ត្រាចុះបញ្ជីក្រុមហ៊ុនផ្លូវការរបស់កម្ពុជា ក្រោយមកបានបង្ហាញកំណត់ត្រារបស់ CCU ជាមួយស្ថានភាព «បាត់ខ្លួន»។</p>
+
+  <p><strong>Tian Xu International Technology</strong> ដែលធ្វើពាណិជ្ជកម្មក្រោមឈ្មោះ CoolCash បានទទួលអាជ្ញាប័ណ្ណទូទាត់ពី ធ.ជ.ក. នៅថ្ងៃទី២៧ ខែឧសភា ឆ្នាំ២០២៤, ត្រូវបានផ្ដល់ឱ្យក្រុមហ៊ុនមួយដែលគ្រប់គ្រងដោយ លោក Chen Bo ខណៈដែលគាត់បានធ្វើជានាយកនៅទូទាំង Prince Group រួចទៅហើយ។ <a href="https://assets.publishing.service.gov.uk/media/69c4ff3193cc6e8b87a6f6ee/Sanctions_Notice__Global_Human_Rights__26_March_2026.pdf" target="_blank" rel="noopener">ចក្រភពអង់គ្លេសបានដាក់ទណ្ឌកម្មលើក្រុមហ៊ុននេះនៅថ្ងៃទី២៦ ខែមីនា ឆ្នាំ២០២៦</a>។ បញ្ជីផ្លូវការដែល ធ.ជ.ក. បានផ្សព្វផ្សាយ នៅតែមានឈ្មោះក្រុមហ៊ុននេះ ពីរខែក្រោយមក។ ធ.ជ.ក. បានដកហូតអាជ្ញាប័ណ្ណនៅថ្ងៃទី៣ ខែសីហា ឆ្នាំ២០២៦ ប៉ុន្តែបានផ្សព្វផ្សាយសេចក្ដីជូនដំណឹងតែនៅថ្ងៃទី១០ ដល់ ១១ ខែកញ្ញា ឆ្នាំ២០២៦ គឺសាមសិបប្រាំបីថ្ងៃបន្ទាប់ពីសេចក្ដីសម្រេច។ <a href="https://content.govdelivery.com/accounts/USTREAS/bulletins/431c714" target="_blank" rel="noopener">OFAC បានបន្ថែមការដាក់ទណ្ឌកម្មរបស់ខ្លួននៅថ្ងៃទី៥ ខែវិច្ឆិកា ឆ្នាំ២០២៦</a>។</p>
+
+  <p><strong>iBank</strong> ដែលពីមុនមានឈ្មោះ B.I.C Bank គឺជាធាតុដែលមានឯកសារខ្សោយបំផុតក្នុងបញ្ជីនេះ ហើយរបាយការណ៍នេះបញ្ជាក់ដូច្នោះ។ <a href="https://www.occrp.org/en/feature/cambodia-cracked-down-on-banks-allegedly-linked-to-cyber-scams-the-imf-says-the-problem-persists" target="_blank" rel="noopener">OCCRP បានរាយការណ៍ថា</a> រតនាគារចក្រភពអង់គ្លេសបានលើកឡើង B.I.C Bank ថាជាក្រុមហ៊ុនបុត្រសម្ព័ន្ធនៃក្រុមហ៊ុនកម្ពុជាមួយ ដែលត្រូវបានដាក់ទណ្ឌកម្ម ពីបទពាក់ព័ន្ធនឹងការបោកប្រាស់តាមអ៊ីនធឺណិត និងការជួញដូរមនុស្ស។ ក្រុមហ៊ុនមេនោះមិនត្រូវបានដាក់ឈ្មោះក្នុងការរាយការណ៍ដែលទទួលបានទេ ហើយទាំងធនាគារនេះ និងប្រធានរបស់ខ្លួន គឺ លោក Yim Leak ក៏មិនស្ថិតក្រោមការដាក់ទណ្ឌកម្មរបស់សហរដ្ឋអាមេរិក ឬចក្រភពអង់គ្លេសដែរ។ លោក Yim Leak កំពុងប្រឈមនឹងការបង្កកទ្រព្យសម្បត្តិ និងបណ្ដឹងឧក្រិដ្ឋនៅប្រទេសថៃ ដែលគាត់បានបដិសេធតាមរយៈមេធាវីអាមេរិករបស់គាត់ ថាជា «ការចោទប្រកាន់ដោយសារទំនាក់ទំនង»។ ធ.ជ.ក. មិនបានធ្វើសកម្មភាពប្រឆាំងនឹងធនាគារនេះទេ។ ធនាគារនេះត្រូវបានដាក់បញ្ចូល ដើម្បីឱ្យកំណត់ត្រានៃអ្វីដែលបានដឹង, និងកម្រិតនៃភាពរឹងមាំរបស់វា, មានភាពពេញលេញ។</p>
+
+  <p class="note">បានត្រួតពិនិត្យ និងដកចេញ៖ ធនាគារ Chief (Cambodia) Commercial Bank ដែលត្រូវបានដាក់ក្រោមការគ្រប់គ្រងបណ្ដោះអាសន្នរបស់ ធ.ជ.ក. នៅខែកញ្ញា ឆ្នាំ២០២៦ មិនបង្ហាញខ្លួនក្នុងជុំនៃការដាក់ទណ្ឌកម្មណាមួយទេ ហើយគ្មានទំនាក់ទំនងនឹងការបោកប្រាស់ណាមួយត្រូវបានរកឃើញឡើយ។ ធនាគារនេះត្រូវបានដកចេញ ហើយការដកចេញនោះត្រូវបានកត់ត្រានៅទីនេះ ដើម្បីឱ្យអាចធ្វើសវនកម្មបាន។</p>
+
+
+  <h2>២. លំនាំ៖ ការដាក់ទណ្ឌកម្មមុន ការដកហូតអាជ្ញាប័ណ្ណតាមក្រោយ</h2>
+  <p>បើអានកាលបរិច្ឆេទទាំងនោះតាមលំដាប់ នឹងឃើញចង្វាក់តែមួយលេចឡើង។ Huione Pay៖ អាជ្ញាប័ណ្ណត្រូវបានដកហូតនៅខែកញ្ញា ឆ្នាំ២០២៤, ប៉ុន្តែដោយស្ងៀមស្ងាត់ និងតែបន្ទាប់ពីការត្រួតពិនិត្យរបស់ ធ.ជ.ក.។ សាធារណជនបានដឹងរឿងនេះដប់បួនខែក្រោយមក។ Prince Bank៖ ត្រូវបានដាក់ទណ្ឌកម្មនៅថ្ងៃទី១៤ ខែតុលា ឆ្នាំ២០២៥។ <a href="https://nbc.gov.kh/en/news" target="_blank" rel="noopener">សេចក្ដីជូនដំណឹងរំលាយរបស់ ធ.ជ.ក. ចុះថ្ងៃទី៨ ខែមករា ឆ្នាំ២០២៦</a> ក្នុងសប្ដាហ៍ដែលប្រទេសចិនបានទទួលយក លោក Chen Zhi ទៅឃុំខ្លួន។ HH Bank៖ ត្រូវបានដាក់ទណ្ឌកម្មនៅខែកញ្ញា ឆ្នាំ២០២៥។ ត្រូវបានដកហូតនៅខែសីហា ឆ្នាំ២០២៦។ Heng Feng៖ ត្រូវបានដាក់ទណ្ឌកម្មនៅខែមេសា ឆ្នាំ២០២៦។ ត្រូវបានដកហូតនៅខែសីហា ឆ្នាំ២០២៦។ CCU៖ ត្រូវបានដាក់ទណ្ឌកម្មនៅខែមិថុនា ឆ្នាំ២០២៦។ ត្រូវបានដកហូតនៅខែសីហា ឆ្នាំ២០២៦។ Tian Xu៖ ត្រូវបានចក្រភពអង់គ្លេសដាក់ទណ្ឌកម្មនៅខែមីនា ឆ្នាំ២០២៦។ ត្រូវបានដកហូតនៅខែសីហា ប្រកាសនៅខែកញ្ញា។</p>
+  <p>ធនាគារបីបានដួលរលំក្នុងថ្ងៃតែមួយ គឺថ្ងៃទី៣ ខែសីហា ឆ្នាំ២០២៦។ រួមគ្នា ធនាគារទាំងនោះកាន់កាប់ប្រហែល ០,៥% នៃទ្រព្យសកម្ម ប្រាក់បញ្ញើ និងប្រាក់កម្ចីនៃប្រព័ន្ធទាំងមូល តាមតួលេខរបស់ ធ.ជ.ក. ផ្ទាល់, ជាគ្រឹះស្ថានតូចៗ ដែលត្រូវបានបិទជាបាច់ ប៉ុន្មានខែបន្ទាប់ពីទីក្រុងវ៉ាស៊ីនតោន និងទីក្រុងឡុងដ៍ បានធ្វើសកម្មភាពរួច។ <a href="https://www.imf.org/en/news/articles/2026/09/28/pr26307-cambodia-imf-executive-board-concludes-2026-article-iv-consultation" target="_blank" rel="noopener">ការពិនិត្យឡើងវិញ Article IV ឆ្នាំ២០២៦ របស់ IMF លើកម្ពុជា</a> បានជំរុញឱ្យអាជ្ញាធរ «កំណត់អត្តសញ្ញាណ និងដោះស្រាយជាបន្ទាន់នូវទំនាក់ទំនងដែលអាចមានរវាងសកម្មភាពឧក្រិដ្ឋ និងធនាគារ ហើយបិទចន្លោះប្រហោងសំខាន់ៗក្នុងក្របខ័ណ្ឌផ្ដល់អាជ្ញាប័ណ្ណ»។</p>
+  <p>ធ.ជ.ក. មិនដែលបានឆ្លើយតបជាសាធារណៈ ចំពោះខ្លឹមសារនៃការចោទប្រកាន់របស់សហរដ្ឋអាមេរិក ឬចក្រភពអង់គ្លេស ក្នុងករណីណាមួយទាំងអស់នេះទេ។ ធ.ជ.ក. មិនដែលបានលើកឈ្មោះ លោក Chen Zhi ឬ លោក Li Xiong ឡើយ។ មូលហេតុដែលខ្លួនបានបញ្ជាក់ គឺមូលហេតុប្រុងប្រយ័ត្នជានិច្ច៖ ការមិនអនុលោមតាមច្បាប់ ស្ថានភាពហិរញ្ញវត្ថុធ្លាក់ចុះ។ ហើយក្នុងករណីតែមួយគត់ដែលខ្លួនបានថ្លែងយ៉ាងវែងដើម្បីការពារធនាគារមួយ, Prince Bank នៅថ្ងៃទី១៨ ខែតុលា ឆ្នាំ២០២៥, ខ្លួនបានថ្លែងដើម្បីធានាចិត្តសាធារណជន។</p>
+  <p>អ្វីដែលឯកសារផ្ដល់អាជ្ញាប័ណ្ណនៅខែកក្កដា ឆ្នាំ២០១៨ នឹងបង្ហាញ, ការវាយតម្លៃភាពសមស្រប និងត្រឹមត្រូវ ដែលផ្អែកលើនោះ Prince Bank និង Huione Pay ត្រូវបានផ្ដល់អាជ្ញាប័ណ្ណក្នុងខែដូចគ្នា ឱ្យបុរសដែលក្រោយមកត្រូវបានដាក់ទណ្ឌកម្ម និងបញ្ជូនទៅបរទេស, គឺមិនមែនជាឯកសារសាធារណៈទេ។ ឯកសារទាំងនោះនៅតែជាចំណុចឯកសារសំខាន់ រវាងទ្វារដែលបើកចំហ និងទ្វារដែលត្រូវបានការពារ។</p>
+
+<div class="band"><div class="band-km">ពន្លឺ</div><p>«អាជ្ញាប័ណ្ណ គឺជាអរូបីមួយ រហូតដល់ពេលដែលវាដួលរលំ។ បន្ទាប់មក វាគឺជាជួរមនុស្សដែលឈរនៅមុខអគារទីស្នាក់ការកណ្ដាល»</p></div>
+
+  <h2>៣. មនុស្សដែលបានបង់ថ្លៃ៖ អតិថិជន</h2>
+  <p>អាជ្ញាប័ណ្ណ គឺជាអរូបីមួយ រហូតដល់ពេលដែលវាដួលរលំ។ បន្ទាប់មក វាគឺជាជួរមនុស្សដែលឈរនៅមុខអគារទីស្នាក់ការកណ្ដាល។</p>
+  <p>អ្នកដាក់ប្រាក់បញ្ញើនៅ Prince Bank ត្រូវបានបង្កកប្រាក់អស់ប៉ុន្មានខែ ហើយបន្ទាប់មកទទួលបានប្រាក់វិញទាំងស្រុង៖ ការទូទាត់ក្រោមការរំលាយតាមច្បាប់ធនាគារ បានចាប់ផ្ដើមនៅថ្ងៃទី២៤ ខែមីនា ឆ្នាំ២០២៦ ហើយស្ទើរតែទាំងអស់បានទទួលប្រាក់វិញនៅចុងខែមិថុនា។ អ្នកដាក់ប្រាក់បញ្ញើនៅ Panda ត្រូវបានប្រាប់ថា រំពឹងនឹងទទួលបានប្រហែល ៩៦% ក្នុងដំណាក់កាលដំបូង។ យន្តការនៃការរំលាយធនាគារក្រោមការត្រួតពិនិត្យរបស់ ធ.ជ.ក. នៅពេលដែលវាបានចាប់ផ្ដើម គឺវាដំណើរការបាន។</p>
+  <p>អតិថិជនរបស់ Huione ស្ថិតនៅម្ខាងទៀតនៃបន្ទាត់ច្បាប់។ អាជ្ញាប័ណ្ណគ្រឹះស្ថានទូទាត់ មិនមែនជាអាជ្ញាប័ណ្ណធនាគារទេ ហើយនៅពេលដែលវេទិកានោះដួលរលំ ជំហររបស់ ធ.ជ.ក., ដែលត្រូវបានរៀបរាប់ក្នុងលិខិតរបស់ខ្លួនចុះថ្ងៃទី២៤ ខែមីនា ឆ្នាំ២០២៦ បួនថ្ងៃបន្ទាប់ពីខ្លួនបានដកហូតអាជ្ញាប័ណ្ណរបស់អ្នកស្នងបន្ត, គឺថា «គ្មានមូលដ្ឋានគ្រប់គ្រាន់» ដើម្បីទទួលស្គាល់អ្នកទាមទារដែលបានចុះឈ្មោះប្រមាណ ១.២៩៧ នាក់ ថាជាម្ចាស់បំណុល។ ការទាមទាររបស់ពួកគេ ប្រហែល ៣១ លានដុល្លារអាមេរិក បូករួមទាំងរូបិយប័ណ្ណគ្រីបតូ USDT ប្រហែល ២០ លានដុល្លារដែលត្រូវបានបង្កក គឺជារឿងរបស់តុលាការ។ ទន្ទឹមនឹងនោះ អ្នករំលាយរបស់ Huione បានចែកចាយប្រាក់ដែលនៅសល់ចំនួន ១.១៨៩.២៣៥,៥១ ដុល្លារ ទៅឱ្យម្ចាស់ភាគហ៊ុន, ក្នុងនោះជាង ១ លានដុល្លារ បានទៅ លោក Li Xiong, ខណៈដែលប្រកាសថាការទាមទាររបស់ម្ចាស់បំណុលត្រូវបានដោះស្រាយរួច។ គ្មានការទទួលបានសំណងណាមួយរបស់អ្នកទាមទារ ត្រូវបានកត់ត្រាឡើយ។ របាយការណ៍មួយរបស់ Nikkei Asia បានលើកឡើងថា ធ.ជ.ក. បានផ្ដល់សំណងដល់អតិថិជនរបស់ Huione ប្រហែល ៦២.០០០ នាក់ ជាង ១ លានដុល្លារ នៅខែវិច្ឆិកា ឆ្នាំ២០២៤។ ពន្លឺ មិនអាចផ្ទៀងផ្ទាត់ការអះអាងនោះទល់នឹងប្រភពទីពីរណាមួយបានទេ ហើយវានៅតែមិនទាន់ត្រូវបានដោះស្រាយ ទល់នឹងកំណត់ត្រារបស់អ្នកទាមទារផ្ទាល់។ កម្ពុជាមិនមានគម្រោងធានារ៉ាប់រងប្រាក់បញ្ញើ ដើម្បីឈរនៅពីក្រោយក្រុមណាមួយឡើយ។</p>
+  <p>អតិថិជនបានធ្វើបាតុកម្ម។ ការប្រមូលផ្ដុំនៅមុខទីស្នាក់ការកណ្ដាលរបស់ ធ.ជ.ក. បានចាប់ផ្ដើមនៅចុងឆ្នាំ២០២៥។ នៅថ្ងៃទី២៧ ខែមេសា ឆ្នាំ២០២៦ បាតុករប្រហែល ១៤០ នាក់ បានប៉ះទង្គិចជាមួយកងសន្តិសុខ យ៉ាងហោចណាស់ពីរនាក់បានរងរបួស។ តំណាងពីរនាក់ គឺ លោក Suon Sovanthai និង លោក Vath Makara ត្រូវបានចាប់ខ្លួន និងចោទប្រកាន់ពីបទញុះញង់ និងរារាំងចរាចរណ៍ ហើយត្រូវបានឃុំខ្លួនបណ្ដោះអាសន្នរង់ចាំការជំនុំជម្រះ។ អតិថិជនជនជាតិចិនម្នាក់ ដែលមានប្រាក់ប្រហែល ៣០០.០០០ ដុល្លារត្រូវបានបង្កក ត្រូវបានឃុំខ្លួនបន្ទាប់ពីបាតុកម្មមួយនៅខែកក្កដា ឆ្នាំ២០២៦។ អ្វីដែលបានកើតឡើងចំពោះគាត់ មិនត្រូវបានកត់ត្រាឡើយ។</p>
+
+  <h2>៤. អ្វីដែលធនាគារជាតិបានថ្លែង</h2>
+  <p>កំណត់ត្រាសាធារណៈរបស់ ធ.ជ.ក. តាមលំដាប់របស់ខ្លួន គឺខ្លីល្មមអាចរៀបរាប់បានយ៉ាងច្បាស់។</p>
+  <p>នៅថ្ងៃទី១៨ ខែតុលា ឆ្នាំ២០២៥ ខណៈដែល Prince Bank ត្រូវបានដាក់ទណ្ឌកម្ម ហើយអ្នកដាក់ប្រាក់បញ្ញើរបស់ខ្លួនកំពុងដកប្រាក់ ធ.ជ.ក. បានធានានូវវិធានការប្រុងប្រយ័ត្ន និងសន្ទនីយភាពនៃប្រព័ន្ធ ហើយបានសន្យាថាគណនីរបស់ធនាគារនឹងបន្តដំណើរការ។ នៅដើមខែធ្នូ ឆ្នាំ២០២៥ ដប់បួនខែបន្ទាប់ពីហេតុការណ៍នោះបានកើតឡើង ធ.ជ.ក. បានបញ្ជាក់ថា អាជ្ញាប័ណ្ណរបស់ Huione Pay ត្រូវបានដកហូតនៅខែកញ្ញា ឆ្នាំ២០២៤, ដោយពិពណ៌នា H-Pay ថាគ្រាន់តែជាការប្ដូរឈ្មោះ និងលុបចោលអាជ្ញាប័ណ្ណដាច់ដោយឡែករបស់អ្នកស្នងបន្ត។ នៅខែសីហា ឆ្នាំ២០២៦ ខណៈដែលខ្លួនដកហូតអាជ្ញាប័ណ្ណបីក្នុងថ្ងៃតែមួយ ធ.ជ.ក. បានពន្យល់ថា ការត្រូវបានដាក់ក្នុងបញ្ជីរបស់ OFAC «មិនមែនមានន័យថាអង្គភាពនោះបានប្រព្រឹត្តសកម្មភាពឧក្រិដ្ឋនោះទេ» ហើយគ្រប់ករណីទាំងអស់ត្រូវបានវាយតម្លៃតាមដំណើរការសម្ងាត់របស់កម្ពុជាផ្ទាល់។</p>
+  <p>សេចក្ដីថ្លែងការណ៍នីមួយៗ អាចការពារបាន បើពិនិត្យដាច់ដោយឡែក។ ប៉ុន្តែបូកបញ្ចូលគ្នា វាពិពណ៌នាអំពីនិយតករមួយ ដែលសំឡេងសាធារណៈរបស់ខ្លួនត្រូវបានប្រើដើម្បីបន្ធូរចិត្ត ដើម្បីលុបចោល និងដើម្បីពន្យារពេល, ហើយដែលអំណាចបង្ខំរបស់ខ្លួន ធ្វើសកម្មភាពតែបន្ទាប់ពីអំណាចរបស់បរទេស។</p>
+
+  <h2>៥. បន្ទាត់ពេលវេលា</h2>
+  <ul class="timeline">
+    <li><strong>កក្កដា ២០១៨</strong> ធ.ជ.ក. ផ្ដល់អាជ្ញាប័ណ្ណធនាគារពាណិជ្ជឱ្យ Prince Bank (១៨ កក្កដា) និងអាជ្ញាប័ណ្ណគ្រឹះស្ថានទូទាត់ឱ្យ Huione Pay ក្នុងខែដូចគ្នា។</li>
+    <li><strong>២០១៩</strong> Panda Commercial Bank ទទួលបានអាជ្ញាប័ណ្ណ លោក Li Xiong ជាប្រធាន។</li>
+    <li><strong>១ កុម្ភៈ ២០២១</strong> HH Bank ត្រូវបាន ធ.ជ.ក. ទទួលស្គាល់ជាគ្រឹះស្ថានហិរញ្ញវត្ថុ។</li>
+    <li><strong>២៧ ឧសភា ២០២៤</strong> ធ.ជ.ក. ផ្ដល់អាជ្ញាប័ណ្ណឱ្យ Tian Xu International Technology (CoolCash) ដែលគ្រប់គ្រងដោយ លោក Chen Bo។</li>
+    <li><strong>២៥ កញ្ញា ២០២៤</strong> ធ.ជ.ក. ដកហូតអាជ្ញាប័ណ្ណរបស់ Huione Pay។ គ្មានអ្វីត្រូវបានប្រកាសទេ។</li>
+    <li><strong>១០ ធ្នូ ២០២៤</strong> តំណែងប្រធានរបស់ លោក Chen Zhi នៅ Prince Bank ត្រូវបានបញ្ចប់ (កំណត់ត្រាចុះបញ្ជី)។ គាត់នៅតែជាម្ចាស់ភាគហ៊ុនភាគច្រើន។</li>
+    <li><strong>ឧសភា ដល់ តុលា ២០២៥</strong> FinCEN ស្នើ (១ ឧសភា) ហើយបន្ទាប់មកបញ្ចប់ (១៤ តុលា) ច្បាប់មាត្រា ៣១១ របស់ខ្លួនប្រឆាំងនឹង Huione Group៖ ការលាងលុយយ៉ាងហោចណាស់ ៤ ពាន់លានដុល្លារ ពី សីហា ២០២១ ដល់ មករា ២០២៥។</li>
+    <li><strong>មិថុនា ២០២៥</strong> H-Pay Service PLC បង្ហាញខ្លួនដំបូងក្នុងបញ្ជីគ្រឹះស្ថានទូទាត់ដែលមានអាជ្ញាប័ណ្ណរបស់ ធ.ជ.ក.។</li>
+    <li><strong>៨ កញ្ញា ២០២៥</strong> OFAC ដាក់ទណ្ឌកម្មលើ HH Bank និងម្ចាស់របស់ខ្លួន គឺ លោក Chen Al Len និង លោក Su Liangsheng។</li>
+    <li><strong>១៤ តុលា ២០២៥</strong> OFAC ដាក់ទណ្ឌកម្មលើ Prince Bank និង លោក Chen Zhi ក្នុងសកម្មភាព Prince Group។</li>
+    <li><strong>១៨ តុលា ២០២៥</strong> ធ.ជ.ក. ធានាជាសាធារណៈអំពី Prince Bank។ គ្មានវិធានការត្រួតពិនិត្យណាមួយត្រូវបានធ្វើឡើងអស់ ៨០ ថ្ងៃ។</li>
+    <li><strong>ធ្នូ ២០២៥</strong> ធ.ជ.ក. បញ្ជាក់ជាសាធារណៈនូវការដកហូតអាជ្ញាប័ណ្ណរបស់ Huione Pay ប្រហែលដប់បួនខែបន្ទាប់ពីសេចក្ដីសម្រេច។</li>
+    <li><strong>៦ ដល់ ៨ មករា ២០២៦</strong> លោក Chen Zhi ត្រូវបានចាប់ខ្លួន និងបញ្ជូនទៅប្រទេសចិន។ ធ.ជ.ក. ដកហូតអាជ្ញាប័ណ្ណរបស់ Prince Bank (សេចក្ដីជូនដំណឹងរំលាយចុះថ្ងៃទី៨ មករា)។</li>
+    <li><strong>កុម្ភៈ ២០២៦</strong> ធ.ជ.ក. ដកហូតអាជ្ញាប័ណ្ណរបស់ Panda Bank ដោយមូលហេតុប្រុងប្រយ័ត្នតាមការបញ្ជាក់។</li>
+    <li><strong>២០ មីនា ២០២៦</strong> សេចក្ដីសម្រេចដកហូតអាជ្ញាប័ណ្ណរបស់ H-Pay ដោយ ធ.ជ.ក.។ បួនថ្ងៃក្រោយមក លិខិតរបស់ខ្លួនប្រាប់អ្នកទាមទាររបស់ Huione ថា «គ្មានមូលដ្ឋានគ្រប់គ្រាន់» ដើម្បីទទួលស្គាល់ពួកគេ។</li>
+    <li><strong>២៤ មីនា ២០២៦</strong> ការទូទាត់ប្រាក់ឱ្យអ្នកដាក់ប្រាក់បញ្ញើនៅ Prince Bank ចាប់ផ្ដើម។ ស្ទើរតែទាំងអស់បានទទួលប្រាក់វិញនៅចុងខែមិថុនា។</li>
+    <li><strong>២៦ មីនា ២០២៦</strong> UK OFSI ដាក់ទណ្ឌកម្មលើ Tian Xu / CoolCash។</li>
+    <li><strong>២៣ មេសា ២០២៦</strong> OFAC ដាក់ទណ្ឌកម្មលើ Heng Feng Bank និង Anco Specialized Bank ក្នុងសកម្មភាពបណ្ដាញ លោក Kok An។</li>
+    <li><strong>២៧ មេសា ២០២៦</strong> បាតុកម្មនៅមុខទីស្នាក់ការកណ្ដាល ធ.ជ.ក. ប្រែទៅជាអំពើហិង្សា។ តំណាងពីរនាក់ត្រូវបានចាប់ខ្លួន និងចោទប្រកាន់។</li>
+    <li><strong>២៣ មិថុនា ២០២៦</strong> OFAC ដាក់ទណ្ឌកម្មលើ CCU Commercial Bank និង លោក Chen Bo។ <a href="https://www.govinfo.gov/content/pkg/FR-2026-06-25/html/2026-12794.htm" target="_blank" rel="noopener">FinCEN ស្នើដាក់ឈ្មោះ H-Pay យ៉ាងច្បាស់ក្នុងច្បាប់របស់ខ្លួន</a>។</li>
+    <li><strong>៣ សីហា ២០២៦</strong> ធ.ជ.ក. ដកហូតអាជ្ញាប័ណ្ណរបស់ HH Bank, Heng Feng Bank, CCU Bank និង Tian Xu ក្នុងរលកតែមួយ (សេចក្ដីជូនដំណឹងរបស់ Tian Xu ត្រូវបានផ្សព្វផ្សាយនៅថ្ងៃទី១០ ដល់ ១១ កញ្ញា)។</li>
+    <li><strong>៥ វិច្ឆិកា ២០២៦</strong> OFAC ដាក់ទណ្ឌកម្មលើ Tian Xu ក្នុងជុំទីបួននៃ Prince Group។</li>
+    <li><strong>បច្ចុប្បន្ន</strong> Anco (ត្រូវបានដាក់ទណ្ឌកម្ម) និង iBank (ត្រូវបានលើកឡើងក្នុងការរាយការណ៍) នៅតែដំណើរការដោយមានអាជ្ញាប័ណ្ណសកម្មរបស់ ធ.ជ.ក.។</li>
+  </ul>
+
+  <h2>៦. វិធីសាស្ត្រ ប្រភព, និងអ្វីដែលកំណត់ត្រានេះមិនបានបញ្ជាក់</h2>
+  <p>ស្តង់ដាររបស់ ពន្លឺ គឺឯកសារជាមុន។ របាយការណ៍នេះផ្អែកលើឯកសារសាធារណៈ៖ សេចក្ដីជូនដំណឹងអំពីការដាក់ទណ្ឌកម្ម និងធាតុក្នុងបញ្ជី SDN របស់ក្រសួងរតនាគារសហរដ្ឋអាមេរិក និង OFAC (<a href="https://home.treasury.gov/news/press-releases/sb0237" target="_blank" rel="noopener">៨ កញ្ញា ២០២៥</a>; <a href="https://home.treasury.gov/news/press-releases/sb0278" target="_blank" rel="noopener">១៤ តុលា ២០២៥</a>; <a href="https://home.treasury.gov/news/press-releases/sb0469" target="_blank" rel="noopener">២៣ មេសា ២០២៦</a>; <a href="https://home.treasury.gov/news/press-releases/sb0538" target="_blank" rel="noopener">២៣ មិថុនា ២០២៦</a>; <a href="https://content.govdelivery.com/accounts/USTREAS/bulletins/431c714" target="_blank" rel="noopener">៥ វិច្ឆិកា ២០២៦</a>)។ ការរកឃើញ <a href="https://www.fincen.gov/news/news-releases/fincen-issues-final-rule-severing-huione-group-us-financial-system" target="_blank" rel="noopener">ច្បាប់ចុងក្រោយ</a> និង<a href="https://www.govinfo.gov/content/pkg/FR-2026-06-25/html/2026-12794.htm" target="_blank" rel="noopener">សំណើវិសោធនកម្មស្នងបន្ត</a>របស់ FinCEN អំពី Huione Group (២០២៥ ដល់ ២០២៦)។ <a href="https://assets.publishing.service.gov.uk/media/69c4ff3193cc6e8b87a6f6ee/Sanctions_Notice__Global_Human_Rights__26_March_2026.pdf" target="_blank" rel="noopener">សកម្មភាពរបស់ UK OFSI នៅថ្ងៃទី២៦ មីនា ២០២៦</a>។ ឧបករណ៍ និងសេចក្ដីថ្លែងការណ៍របស់ ធ.ជ.ក. ដូចដែលបានផ្សព្វផ្សាយ (រួមទាំងសេចក្ដីប្រកាសព័ត៌មានរបស់ខ្លួននៅខែធ្នូ ឆ្នាំ២០២៥ និងខែសីហា ឆ្នាំ២០២៦ និងរបាយការណ៍ត្រួតពិនិត្យប្រចាំឆ្នាំ ២០២៥ របស់ខ្លួន)។ របាយការណ៍ប្រចាំឆ្នាំរបស់គ្រឹះស្ថានទាំងនោះផ្ទាល់ (Prince Bank ២០១៩/២០២១; CCU ២០២២/២០២៤; Panda តាមរយៈការរាយការណ៍; Anco ២០២១)។ ការរាយការណ៍អំពីការរំលាយ Huione Pay របស់ Reachs &amp; Partners។ កំណត់ត្រាចុះបញ្ជីក្រុមហ៊ុនផ្លូវការរបស់កម្ពុជា។ និងការរាយការណ៍របស់ <a href="https://www.occrp.org/en/feature/cambodia-cracked-down-on-banks-allegedly-linked-to-cyber-scams-the-imf-says-the-problem-persists" target="_blank" rel="noopener">OCCRP</a>, Kharon, Kiripost, CamboJA, Mekong Independent និង Nikkei Asia ដែលត្រូវបានបញ្ជាក់ប្រភពនៅគ្រប់កន្លែងដែលត្រូវបានពឹងផ្អែក។ ការដាក់ទណ្ឌកម្ម គឺជាសកម្មភាពរដ្ឋបាល ហើយត្រូវបានរាយការណ៍ដូច្នោះ។ អំពើដែលវាចោទប្រកាន់ នៅតែជាការចោទប្រកាន់ រហូតដល់តុលាការសម្រេច។</p>
+  <p>រឿងបីយ៉ាងដែលកំណត់ត្រានេះ<strong>មិន</strong>បានបញ្ជាក់ ត្រូវបានថ្លែងយ៉ាងច្បាស់ដូចការរកឃើញទាំងឡាយដែរ។ ទីមួយ វាមិនបានបញ្ជាក់ថា ធ.ជ.ក. ក្នុងនាមជាគ្រឹះស្ថាន មានចេតនាការពារប្រតិបត្តិការបោកប្រាស់ទេ។ វាបានបញ្ជាក់ពីការផ្ដល់អាជ្ញាប័ណ្ណ ការលាក់បាំងការដកហូតអាជ្ញាប័ណ្ណមួយ ការធានាជាសាធារណៈសម្រាប់ធនាគារដែលត្រូវបានដាក់ទណ្ឌកម្ម ពេលវេលាដែលធ្វើសកម្មភាពតាមក្រោយជានិច្ច និងលទ្ធផលមិនស្មើគ្នាសម្រាប់អតិថិជន។ ចេតនា គឺជាការអះអាងមួយជំហានទៀត ហើយ ពន្លឺ មិនបោះពុម្ពវាដោយផ្អែកលើភស្តុតាងនេះទេ។ ទីពីរ គ្មានប្រភពសាធារណៈណាមួយដែលទទួលបាន បានបង្ហាញពីមជ្ឈមណ្ឌលបោកប្រាស់ដែលមានឈ្មោះ កាន់កាប់គណនីដែលមានឈ្មោះ នៅធនាគារដែលមានឈ្មោះទេ។ បណ្ដាញហិរញ្ញវត្ថុកម្រិតគណនី ត្រូវបានកត់ត្រាសម្រាប់ Huione Group តែមួយគត់ ក្នុងច្បាប់របស់ FinCEN។ ទីបី ព័ត៌មានលម្អិតមួយចំនួននៅតែមិនទាន់ត្រូវបានដោះស្រាយ ទល់នឹងឯកសារដើម, កាលបរិច្ឆេទដកហូតអាជ្ញាប័ណ្ណពីរ (Panda Bank និងកាលបរិច្ឆេទដកហូតអាជ្ញាប័ណ្ណ ទល់នឹងសេចក្ដីជូនដំណឹងរបស់ Prince Bank) និងកាលបរិច្ឆេទពិតប្រាកដនៃការផ្ដល់អាជ្ញាប័ណ្ណរបស់ H-Pay ដែលផ្អែកលើការដកស្រង់របស់ FinCEN ពីបញ្ជីរបស់ ធ.ជ.ក. ផ្ទាល់ ពីព្រោះឯកសារបញ្ជីរបស់ ធ.ជ.ក. មិនអាចអានបានដោយផ្ទាល់។ នៅកន្លែងណាដែលរបាយការណ៍នេះមិនអាចផ្ទៀងផ្ទាត់បាន វាបញ្ជាក់ដូច្នោះនៅនឹងកន្លែង។</p>
+  <p>ការកែតម្រូវ៖ បើការពិតណាមួយនៅទីនេះខុស ពន្លឺ នឹងកែតម្រូវវានៅលើទំព័រនេះ ជាមួយកាលបរិច្ឆេទ និងអ្វីដែលបានផ្លាស់ប្ដូរ។</p>
+</article>
+</main>
+
+
+<section class="pon-share">
+  <div class="wrap">
+    <h3><span class="lang-block" data-lang="en">Share this report</span><span class="lang-block" data-lang="km" hidden>ចែករំលែករបាយការណ៍នេះ</span></h3>
+    <div class="row">
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fponleu-kh.github.io%2Freport-01.html" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://t.me/share/url?url=https%3A%2F%2Fponleu-kh.github.io%2Freport-01.html&text=Licensed%20to%20Launder%3A%20how%20Cambodia%27s%20central%20bank%20licensed%20the%20scam%20economy%27s%20banks.%20A%20Ponleu%20investigation." target="_blank" rel="noopener">Telegram</a>
+      <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fponleu-kh.github.io%2Freport-01.html&text=Licensed%20to%20Launder%3A%20how%20Cambodia%27s%20central%20bank%20licensed%20the%20scam%20economy%27s%20banks.%20A%20Ponleu%20investigation." target="_blank" rel="noopener">X</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fponleu-kh.github.io%2Freport-01.html" target="_blank" rel="noopener">LinkedIn</a>
+      <button type="button" onclick="navigator.clipboard.writeText('https://ponleu-kh.github.io/report-01.html');this.textContent='Copied'"><span class="lang-block" data-lang="en">Copy link</span><span class="lang-block" data-lang="km" hidden>ចម្លងតំណ</span></button>
+    </div>
+    <div class="pon-sub">
+      <h3><span class="lang-block" data-lang="en">New investigations by email</span><span class="lang-block" data-lang="km" hidden>របាយការណ៍ស៊ើបអង្កេតថ្មី តាមអ៊ីមែល</span></h3>
+      <p><span class="lang-block" data-lang="en">One email when a new report is published. No name needed, no tracking, and you can unsubscribe at any time.</span><span class="lang-block" data-lang="km" hidden>អ៊ីមែលមួយ នៅពេលរបាយការណ៍ថ្មីត្រូវបានផ្សព្វផ្សាយ។ មិនចាំបាច់ដាក់ឈ្មោះ គ្មានការតាមដាន ហើយអាចឈប់ទទួលបានគ្រប់ពេល។</span></p>
+      <form name="ponleu-alerts" method="POST" onsubmit="return ponSub(this)">
+        
+        <p hidden><label>Leave this empty: <input name="_honey"></label></p>
+        <input type="email" name="email" required placeholder="Email address" aria-label="Email address">
+        <button type="submit"><span class="lang-block" data-lang="en">Subscribe</span><span class="lang-block" data-lang="km" hidden>ចុះឈ្មោះ</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+function ponSub(f){
+  var show=function(en,km){f.innerHTML='<p><span class="lang-block" data-lang="en">'+en+'</span><span class="lang-block" data-lang="km">'+km+'</span></p>';if(window.setLang){setLang(document.documentElement.lang||'en');}};
+  var ok=function(){show('Thank you. You are on the list.','សូមអរគុណ។ អ្នកបានចុះឈ្មោះហើយ។');};
+  var bad=function(){show('Sorry, that did not go through. Please try again.','សូមទោស, ការចុះឈ្មោះមិនបានសម្រេចទេ។ សូមព្យាយាមម្ដងទៀត។');};
+  fetch('https://formsubmit.co/ajax/ponleu.kh@proton.me',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:f.querySelector('input[name=email]').value,_subject:'Ponleu: new subscriber',_template:'table',_captcha:'false'})}).then(function(r){if(r.ok){ok();}else{bad();}}).catch(bad);
+  return false;
+}
+</script>
+
+<footer>
+  <div class="wrap">© Ponleu. Published anonymously for the safety of everyone involved. No cookies, no trackers.<br /><span lang="km">© ពន្លឺ។ ផ្សព្វផ្សាយដោយអនាមិក ដើម្បីសុវត្ថិភាពរបស់អ្នកពាក់ព័ន្ធទាំងអស់។ គ្មានការតាមដាន។</span><br />Photographs: <a href="https://commons.wikimedia.org/wiki/File:Phnom_Penh_sunset.jpg">Phnom Penh at sunset</a> by Dmitry A. Mottl and <a href="https://commons.wikimedia.org/wiki/File:Phnom_Penh_city_at_night.jpg">Phnom Penh riverside at night</a> by Chanrasmey Miech, both <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via Wikimedia Commons.</div>
+</footer>
+
+<script>
+  function setLang(lang){
+    document.querySelectorAll('.lang-block').forEach(function(el){
+      el.hidden = el.getAttribute('data-lang') !== lang;
+    });
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-set-lang') === lang);
+    });
+    document.documentElement.lang = (lang === 'km') ? 'km' : 'en';
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-set-lang')); });
+  });
+</script>
+</body>
+</html>

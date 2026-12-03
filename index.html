@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ពន្លឺ Ponleu: Light on what power hides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#faf7f1; --surface:#ffffff; --ink:#1c1a16; --muted:#6b6455;
+    --accent:#b8860b; --accent-soft:#f3e9cf; --border:#e3dccb; --border-strong:#c9bfa5;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--ink); font-family:"Inter","Kantumruy Pro",system-ui,sans-serif; line-height:1.65;}
+  .km{font-family:"Kantumruy Pro","Inter",sans-serif;}
+  body [lang="km"]{display:none;}
+  body.show-km [lang="km"]{display:revert;}
+  body.show-km [lang="en"]{display:none;}
+  .wrap{max-width:880px; margin:0 auto; padding:0 1.25rem;}
+  header{border-bottom:1px solid var(--border); background:var(--surface);}
+  .masthead{display:flex; justify-content:space-between; align-items:center; padding:1.1rem 0; gap:1rem; flex-wrap:wrap;}
+  .brand{display:flex; align-items:baseline; gap:.6rem; text-decoration:none; color:var(--ink);}
+  .brand .km-name{font-family:"Kantumruy Pro",sans-serif; font-size:2rem; font-weight:700; color:var(--accent);}
+  .brand .en-name{font-family:"Source Serif 4",serif; font-size:1.25rem; font-weight:700; letter-spacing:.14em;}
+  .lang-toggle{display:flex; border:1px solid var(--border-strong); border-radius:999px; overflow:hidden;}
+  .lang-toggle button{border:0; background:transparent; padding:.4rem .95rem; font:inherit; font-size:.9rem; cursor:pointer; color:var(--muted);}
+  .lang-toggle button.active{background:var(--accent); color:#fff; font-weight:600;}
+  nav{display:flex; gap:1.5rem; padding:.6rem 0 1rem; font-size:.95rem; flex-wrap:wrap;}
+  nav a{color:var(--muted); text-decoration:none;}
+  nav a:hover{color:var(--accent);}
+  .hero{padding:3.2rem 1.5rem 2.4rem; background:linear-gradient(rgba(250,247,241,.85),rgba(250,247,241,.97)),url('assets/hero-dusk.jpg') center 32%/cover; border-radius:12px; margin-top:1.4rem;}
+  .hero h1{font-family:"Source Serif 4","Kantumruy Pro",serif; font-size:2.3rem; line-height:1.25; font-weight:700; max-width:22ch;}
+  body.show-km .hero h1{font-family:"Kantumruy Pro",sans-serif; line-height:1.5;}
+  .hero p{margin-top:1rem; color:var(--muted); max-width:62ch; font-size:1.05rem;}
+  .rule{height:3px; background:var(--accent); width:72px; margin:1.6rem 0 0;}
+  section{padding:1.6rem 0;}
+  h2{font-family:"Source Serif 4","Kantumruy Pro",serif; font-size:1.45rem; margin-bottom:1rem;}
+  body.show-km h2{font-family:"Kantumruy Pro",sans-serif;}
+  .report-card{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.6rem; }
+  .report-card .kicker{font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:700;}
+  .report-card h3{font-family:"Source Serif 4","Kantumruy Pro",serif; font-size:1.5rem; margin:.5rem 0 .6rem; line-height:1.3;}
+  body.show-km .report-card h3{font-family:"Kantumruy Pro",sans-serif; line-height:1.55;}
+  .report-card p{color:var(--muted);}
+  .badge{display:inline-block; margin-top:1rem; background:var(--accent-soft); color:#7a5a06; border:1px solid var(--border-strong); padding:.25rem .7rem; border-radius:999px; font-size:.82rem; font-weight:600;}
+  .method{display:grid; gap:1rem;}
+  @media(min-width:640px){.method{grid-template-columns:1fr 1fr;}}
+  .method .item{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.2rem 1.3rem;}
+  .method .item h4{margin-bottom:.4rem; font-size:1rem;}
+  .method .item p{color:var(--muted); font-size:.95rem;}
+  footer{border-top:1px solid var(--border); margin-top:2rem; padding:1.6rem 0 2.4rem; color:var(--muted); font-size:.9rem;}
+
+  .pon-share{border-top:1px solid var(--border); margin-top:2.2rem; padding:1.5rem 0 .6rem;}
+  .pon-share h3{font-size:1.08rem; margin-bottom:.55rem;}
+  .pon-share .row{display:flex; flex-wrap:wrap; gap:.5rem;}
+  .pon-share a,.pon-share button{display:inline-block; border:1px solid var(--border-strong); background:var(--surface); color:var(--ink); border-radius:999px; padding:.42rem .95rem; font-size:.9rem; font-weight:600; text-decoration:none; cursor:pointer; font-family:inherit;}
+  .pon-share a:hover,.pon-share button:hover{border-color:var(--accent);}
+  .pon-sub{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.2rem 1.3rem; margin-top:1.4rem;}
+  .pon-sub h3{font-size:1.08rem; margin-bottom:.4rem;}
+  .pon-sub p{color:var(--muted); font-size:.95rem;}
+  .pon-sub form{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.75rem;}
+  .pon-sub input[type=email]{flex:1 1 240px; padding:.55rem .8rem; border:1px solid var(--border-strong); border-radius:8px; font:inherit; font-size:.95rem; background:var(--bg); color:var(--ink);}
+  .pon-sub button{background:var(--accent); color:#fff; border:0; border-radius:8px; padding:.55rem 1.25rem; font-weight:600; cursor:pointer; font:inherit;}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ponleu">
+<meta property="og:title" content="ពន្លឺ Ponleu: Light on what power hides">
+<meta property="og:description" content="Ponleu publishes documented investigations into state-linked crime in Cambodia, in Khmer and English. Every claim is tied to its document.">
+<meta property="og:url" content="https://ponleu-kh.github.io/">
+<meta property="og:image" content="https://ponleu-kh.github.io/assets/hero-dusk.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ពន្លឺ Ponleu: Light on what power hides">
+<meta name="twitter:description" content="Ponleu publishes documented investigations into state-linked crime in Cambodia, in Khmer and English. Every claim is tied to its document.">
+<meta name="twitter:image" content="https://ponleu-kh.github.io/assets/hero-dusk.jpg">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <a class="brand" href="#"><span class="km-name">ពន្លឺ</span><span class="en-name">PONLEU</span></a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btnEn" class="active" type="button">English</button>
+        <button id="btnKm" type="button">ខ្មែរ</button>
+      </div>
+    </div>
+    <nav>
+      <a href="#reports"><span lang="en">Investigations</span><span lang="km">ការស៊ើបអង្កេត</span></a>
+      <a href="#method"><span lang="en">Our method</span><span lang="km">វិធីសាស្ត្ររបស់យើង</span></a>
+      <a href="#about"><span lang="en">About</span><span lang="km">អំពីពន្លឺ</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1><span lang="en">Light on what power hides.</span><span lang="km">បំភ្លឺអ្វីដែលអំណាចព្យាយាមលាក់។</span></h1>
+    <p lang="en">Ponleu publishes documented investigations into state-linked crime in Cambodia, built on official records, court filings and international designations, and published in Khmer and English. Every claim is tied to its document. Every source is protected.</p>
+    <p lang="km">ពន្លឺ ផ្សព្វផ្សាយការស៊ើបអង្កេតដែលមានឯកសារគាំទ្រ អំពីឧក្រិដ្ឋកម្មដែលជាប់ពាក់ព័ន្ធនឹងរដ្ឋ នៅកម្ពុជា, ដោយផ្អែកលើកំណត់ត្រាផ្លូវការ ឯកសារតុលាការ និងការដាក់ទណ្ឌកម្មអន្តរជាតិ។ រាល់ការអះអាងទាំងអស់ ត្រូវភ្ជាប់ទៅនឹងឯកសាររបស់វា។ រាល់ប្រភពព័ត៌មាន ត្រូវបានការពារ។</p>
+    <div class="rule"></div>
+  </div>
+
+  <section id="reports">
+    <h2><span lang="en">Investigations</span><span lang="km">ការស៊ើបអង្កេត</span></h2>
+    <article class="report-card" onclick="window.location='report-01.html'" style="cursor:pointer;">
+      <div class="kicker"><span lang="en">Report No. 1: Banking &amp; the scam economy</span><span lang="km">របាយការណ៍ទី ១, ធនាគារ និងសេដ្ឋកិច្ចបោកប្រាស់</span></div>
+      <h3><span lang="en">Licensed to Launder: How Cambodia's central bank licensed the scam economy's banks</span><span lang="km">ធនាគារនៃសេដ្ឋកិច្ចបោកប្រាស់៖ របៀបដែលធនាគារកណ្ដាលកម្ពុជា បានផ្ដល់អាជ្ញាប័ណ្ណដល់ពួកគេ</span></h3>
+      <p lang="en">Ten institutions licensed by the National Bank of Cambodia were designated by the United States and the United Kingdom over scam and money-laundering links. In every case, the licence was withdrawn only after a foreign government acted, never before. This report documents each case from the public record.</p>
+      <p lang="km">ស្ថាប័នចំនួនដប់ ដែលទទួលបានអាជ្ញាប័ណ្ណពីធនាគារជាតិនៃកម្ពុជា ត្រូវបានសហរដ្ឋអាមេរិក និងចក្រភពអង់គ្លេស ដាក់ទណ្ឌកម្ម ពីបទជាប់ពាក់ព័ន្ធនឹងការបោកប្រាស់ និងការលាងលុយ។ ក្នុងគ្រប់ករណីទាំងអស់ អាជ្ញាប័ណ្ណត្រូវបានដកហូត តែបន្ទាប់ពីរដ្ឋាភិបាលបរទេសចាត់វិធានការប៉ុណ្ណោះ, មិនដែលមុននោះទេ។ របាយការណ៍នេះ កត់ត្រាគ្រប់ករណី ពីកំណត់ត្រាសាធារណៈ។</p>
+      <span class="badge"><span lang="en">Final, ready to publish</span><span lang="km">ចុងក្រោយ, រួចរាល់សម្រាប់ការផ្សព្វផ្សាយ</span></span>
+    </article>
+  </section>
+
+  <section id="method">
+    <h2><span lang="en">Our method</span><span lang="km">វិធីសាស្ត្ររបស់យើង</span></h2>
+    <div class="method">
+      <div class="item">
+        <h4><span lang="en">Documents first</span><span lang="km">ឯកសារជាមុន</span></h4>
+        <p lang="en">We publish what the record shows: sanctions designations, court filings, company registries and official statements. If a claim cannot be tied to a document, it is labelled as allegation, or not published.</p>
+        <p lang="km">យើងផ្សព្វផ្សាយអ្វីដែលកំណត់ត្រាបង្ហាញ៖ ការដាក់ទណ្ឌកម្ម ឯកសារតុលាការ បញ្ជីក្រុមហ៊ុន និងសេចក្ដីថ្លែងការណ៍ផ្លូវការ។ បើការអះអាងណាមួយ មិនអាចភ្ជាប់ទៅនឹងឯកសារបានទេ វានឹងត្រូវបានដាក់ស្លាកថាជាការចោទប្រកាន់, ឬមិនផ្សព្វផ្សាយតែម្ដង។</p>
+      </div>
+      <div class="item">
+        <h4><span lang="en">Sources are protected</span><span lang="km">ប្រភពត្រូវបានការពារ</span></h4>
+        <p lang="en">People who speak about power in Cambodia take real risks. Ponleu never names a confidential source, and nothing we publish can be used to identify one.</p>
+        <p lang="km">អ្នកដែលហ៊ាននិយាយអំពីអំណាចនៅកម្ពុជា ប្រឈមនឹងគ្រោះថ្នាក់ពិតប្រាកដ។ ពន្លឺ មិនដែលបញ្ចេញឈ្មោះប្រភពសម្ងាត់ឡើយ ហើយគ្មានអ្វីដែលយើងផ្សព្វផ្សាយ អាចប្រើដើម្បីសម្គាល់ប្រភពណាមួយបានទេ។</p>
+      </div>
+      <div class="item">
+        <h4><span lang="en">Two languages, one record</span><span lang="km">ពីរភាសា កំណត់ត្រាតែមួយ</span></h4>
+        <p lang="en">Every report appears in Khmer for Cambodian readers and in English for the world. The evidence is the same in both.</p>
+        <p lang="km">គ្រប់របាយការណ៍ទាំងអស់ មានជាភាសាខ្មែរ សម្រាប់អ្នកអានកម្ពុជា និងជាភាសាអង់គ្លេស សម្រាប់ពិភពលោក។ ភស្តុតាង គឺដូចគ្នាក្នុងភាសាទាំងពីរ។</p>
+      </div>
+      <div class="item">
+        <h4><span lang="en">Corrections in the open</span><span lang="km">ការកែតម្រូវ ដោយបើកចំហ</span></h4>
+        <p lang="en">If we get something wrong, we say so on the same page, with the date and what changed.</p>
+        <p lang="km">បើមានកំហុស យើងនឹងបញ្ជាក់នៅលើទំព័រដដែល ដោយមានកាលបរិច្ឆេទ និងអ្វីដែលបានផ្លាស់ប្ដូរ។</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2><span lang="en">About Ponleu</span><span lang="km">អំពីពន្លឺ</span></h2>
+    <p lang="en" style="color:var(--muted); max-width:64ch;">Ponleu (ពន្លឺ, "light") is an independent publishing project. It exists because the documented record of state-linked crime in Cambodia, the designations, the filings, the money, the people left unpaid, deserves to be readable by the people it most concerns, in their own language.</p>
+    <p lang="km" style="color:var(--muted); max-width:64ch;">ពន្លឺ គឺជាគម្រោងផ្សព្វផ្សាយឯករាជ្យមួយ។ វាមានឡើង ពីព្រោះកំណត់ត្រាដែលមានឯកសារ អំពីឧក្រិដ្ឋកម្មដែលជាប់ពាក់ព័ន្ធនឹងរដ្ឋនៅកម្ពុជា គួរតែអាចអានបាន ដោយប្រជាជនដែលវាប៉ះពាល់ជាងគេ ជាភាសារបស់ពួកគេផ្ទាល់។</p>
+  </section>
+</main>
+
+
+<section class="pon-share">
+  <div class="wrap">
+    <h3><span lang="en">Share Ponleu</span><span lang="km">ចែករំលែកពន្លឺ</span></h3>
+    <div class="row">
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fponleu-kh.github.io%2F" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://t.me/share/url?url=https%3A%2F%2Fponleu-kh.github.io%2F&text=Ponleu%20%28Light%29%3A%20documented%20investigations%20into%20state-linked%20crime%20in%20Cambodia%2C%20in%20Khmer%20and%20English." target="_blank" rel="noopener">Telegram</a>
+      <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fponleu-kh.github.io%2F&text=Ponleu%20%28Light%29%3A%20documented%20investigations%20into%20state-linked%20crime%20in%20Cambodia%2C%20in%20Khmer%20and%20English." target="_blank" rel="noopener">X</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fponleu-kh.github.io%2F" target="_blank" rel="noopener">LinkedIn</a>
+      <button type="button" onclick="navigator.clipboard.writeText('https://ponleu-kh.github.io/');this.textContent='Copied'">Copy link</button>
+    </div>
+    <div class="pon-sub">
+      <h3><span lang="en">New investigations by email</span><span lang="km">របាយការណ៍ស៊ើបអង្កេតថ្មី តាមអ៊ីមែល</span></h3>
+      <p><span lang="en">One email when a new report is published. No name needed, no tracking, and you can unsubscribe at any time.</span><span lang="km">អ៊ីមែលមួយ នៅពេលរបាយការណ៍ថ្មីត្រូវបានផ្សព្វផ្សាយ។ មិនចាំបាច់ដាក់ឈ្មោះ គ្មានការតាមដាន ហើយអាចឈប់ទទួលបានគ្រប់ពេល។</span></p>
+      <form name="ponleu-alerts" method="POST" onsubmit="return ponSub(this)">
+        
+        <p hidden><label>Leave this empty: <input name="_honey"></label></p>
+        <input type="email" name="email" required placeholder="Email address" aria-label="Email address">
+        <button type="submit"><span lang="en">Subscribe</span><span lang="km">ចុះឈ្មោះ</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+function ponSub(f){
+  var ok=function(){f.innerHTML='<p><span lang="en">Thank you. You are on the list.</span><span lang="km">សូមអរគុណ។ អ្នកបានចុះឈ្មោះហើយ។</span></p>';};
+  var bad=function(){f.innerHTML='<p><span lang="en">Sorry, that did not go through. Please try again.</span><span lang="km">សូមទោស, ការចុះឈ្មោះមិនបានសម្រេចទេ។ សូមព្យាយាមម្ដងទៀត។</span></p>';};
+  fetch('https://formsubmit.co/ajax/ponleu.kh@proton.me',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:f.querySelector('input[name=email]').value,_subject:'Ponleu: new subscriber',_template:'table',_captcha:'false'})}).then(function(r){if(r.ok){ok();}else{bad();}}).catch(bad);
+  return false;
+}
+</script>
+
+<footer>
+  <div class="wrap">
+    <span lang="en">© Ponleu. Published anonymously for the safety of everyone involved. No cookies, no trackers.<br />Hero photograph: <a href="https://commons.wikimedia.org/wiki/File:Phnom_Penh_sunset.jpg">Phnom Penh at sunset</a> by Dmitry A. Mottl, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via Wikimedia Commons.</span>
+    <span lang="km">© ពន្លឺ។ ផ្សព្វផ្សាយដោយអនាមិក ដើម្បីសុវត្ថិភាពរបស់អ្នកពាក់ព័ន្ធទាំងអស់។ គ្មានការតាមដាន។</span>
+  </div>
+</footer>
+
+<script>
+  const btnEn = document.getElementById('btnEn');
+  const btnKm = document.getElementById('btnKm');
+  function setLang(km){
+    document.body.classList.toggle('show-km', km);
+    btnEn.classList.toggle('active', !km);
+    btnKm.classList.toggle('active', km);
+    document.documentElement.lang = km ? 'km' : 'en';
+  }
+  btnEn.addEventListener('click', () => setLang(false));
+  btnKm.addEventListener('click', () => setLang(true));
+</script>
+</body>
+</html>
