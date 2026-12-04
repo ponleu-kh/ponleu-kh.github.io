@@ -342,7 +342,9 @@ function ponSub(f){
   var show=function(en,km){f.innerHTML='<p><span class="lang-block" data-lang="en">'+en+'</span><span class="lang-block" data-lang="km">'+km+'</span></p>';if(window.setLang){setLang(document.documentElement.lang||'en');}};
   var ok=function(){show('Thank you. You are on the list.','សូមអរគុណ។ អ្នកបានចុះឈ្មោះហើយ។');};
   var bad=function(){show('Sorry, that did not go through. Please try again.','សូមទោស, ការចុះឈ្មោះមិនបានសម្រេចទេ។ សូមព្យាយាមម្ដងទៀត។');};
-  fetch('https://formsubmit.co/ajax/ponleu.kh@proton.me',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:f.querySelector('input[name=email]').value,_subject:'Ponleu: new subscriber',_template:'table',_captcha:'false'})}).then(function(r){if(r.ok){ok();}else{bad();}}).catch(bad);
+  var sending=function(){show('Sending, one moment...','កំពុងផ្ញើ សូមរង់ចាំបន្តិច...');};
+  sending();
+  fetch('https://formsubmit.co/ajax/ponleu.kh@proton.me',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:f.querySelector('input[name=email]').value,_subject:'Ponleu: new subscriber',_template:'table',_captcha:'false',_autoresponse:'Thank you for subscribing to Ponleu. You are on the list, and we will email you when a new report is published.\n\nសូមអរគុណដែលបានចុះឈ្មោះទទួលព័ត៌មានពី ពន្លឺ។ អ្នកបានស្ថិតក្នុងបញ្ជីហើយ ហើយយើងនឹងផ្ញើអ៊ីមែលជូនអ្នក នៅពេលរបាយការណ៍ថ្មីត្រូវបានផ្សព្វផ្សាយ។'})}).then(function(r){if(r.ok){ok();}else{bad();}}).catch(bad);
   return false;
 }
 </script>
