@@ -170,9 +170,9 @@
 function ponSub(f){
   var ok=function(){f.innerHTML='<p><span lang="en">Thank you. You are on the list.</span><span lang="km">សូមអរគុណ។ អ្នកបានចុះឈ្មោះហើយ។</span></p>';};
   var bad=function(){f.innerHTML='<p><span lang="en">Sorry, that did not go through. Please try again.</span><span lang="km">សូមទោស, ការចុះឈ្មោះមិនបានសម្រេចទេ។ សូមព្យាយាមម្ដងទៀត។</span></p>';};
-  var sending=function(){show('Sending, one moment...','កំពុងផ្ញើ សូមរង់ចាំបន្តិច...');};
-  sending();
-  fetch('https://formsubmit.co/ajax/ponleu.kh@proton.me',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:f.querySelector('input[name=email]').value,_subject:'Ponleu: new subscriber',_template:'table',_captcha:'false',_autoresponse:'Thank you for subscribing to Ponleu. You are on the list, and we will email you when a new report is published.\n\nសូមអរគុណដែលបានចុះឈ្មោះទទួលព័ត៌មានពី ពន្លឺ។ អ្នកបានស្ថិតក្នុងបញ្ជីហើយ ហើយយើងនឹងផ្ញើអ៊ីមែលជូនអ្នក នៅពេលរបាយការណ៍ថ្មីត្រូវបានផ្សព្វផ្សាយ។'})}).then(function(r){if(r.ok){ok();}else{bad();}}).catch(bad);
+  var email=f.querySelector('input[name=email]').value;
+  f.innerHTML='<p><span lang="en">Sending, one moment...</span><span lang="km">កំពុងផ្ញើ សូមរង់ចាំបន្តិច...</span></p>';
+  fetch('https://formsubmit.co/ajax/ponleu.kh@proton.me',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:email,_subject:'Ponleu: new subscriber',_template:'table',_captcha:'false',_autoresponse:'Thank you for subscribing to Ponleu. You are on the list, and we will email you when a new report is published.\n\nសូមអរគុណដែលបានចុះឈ្មោះទទួលព័ត៌មានពី ពន្លឺ។ អ្នកបានស្ថិតក្នុងបញ្ជីហើយ ហើយយើងនឹងផ្ញើអ៊ីមែលជូនអ្នក នៅពេលរបាយការណ៍ថ្មីត្រូវបានផ្សព្វផ្សាយ។'})}).then(function(r){if(r.ok){ok();}else{bad();}}).catch(bad);
   return false;
 }
 </script>
